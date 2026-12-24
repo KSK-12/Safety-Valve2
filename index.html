@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>안전밸브 시험 성적서 (BSR ENG - 222 양식)</title>
+<title>안전밸브 시험 성적서 (BSR ENG)</title>
 <style>
-  @page { size: A4 portrait; margin: 7mm 8mm; }
+  @page { size: A4 portrait; margin: 0; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     margin: 0; padding: 16px; background: #e9edf2; color: #111;
@@ -59,11 +59,11 @@
   .field label {
     display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 4px;
   }
-  .field input[type="number"], .field select {
+  .field input[type="number"], .field input[type="text"], .field select {
     width: 100%; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 4px;
     font-size: 13px; font-weight: 700; color: #0f172a; background: #fff;
   }
-  .field input[type="number"]:focus, .field select:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+  .field input:focus, .field select:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
   .presets { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
   .chip {
     border: 1px solid #cbd5e1; background: #fff; color: #334155;
@@ -86,12 +86,12 @@
   .badge-pass { background: #dcfce7; color: #166534; }
   .badge-fail { background: #fee2e2; color: #991b1b; }
   .point-inputs {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px;
   }
   .point-inputs label { font-size: 11px; font-weight: 700; display: block; margin-bottom: 3px; }
   .lbl-pop { color: #1d4ed8; }
   .lbl-res { color: #7e22ce; }
-  .lbl-leak { color: #15803d; }
+  .lbl-leak { color: #475569; }
   .lbl-time { color: #334155; }
   .point-inputs input {
     width: 100%; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 4px;
@@ -131,10 +131,10 @@
     padding: 3px 8px; border-radius: 4px;
   }
 
-  /* A4 세로 성적서 시트 (222 양식) */
+  /* A4 세로 성적서 시트 */
   .sheet-wrap { max-width: 860px; margin: 0 auto; overflow-x: auto; }
   .sheet {
-    width: 794px; min-height: 1080px; margin: 0 auto; background: #fff;
+    width: 794px; min-height: 1040px; margin: 0 auto; background: #fff;
     border: 1px solid #94a3b8; padding: 24px 26px 18px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     display: flex; flex-direction: column;
@@ -146,14 +146,14 @@
   }
   .empty-logo { max-height: 64px; margin-bottom: 18px; }
 
-  /* 222 성적서 메인 테이블 */
+  /* 성적서 메인 테이블 */
   .report-table {
     width: 100%; border-collapse: collapse; table-layout: fixed;
     border: 1.5px solid #111; font-size: 12.5px;
   }
   .report-table th, .report-table td {
-    border: 1px solid #222; padding: 4px 7px; vertical-align: middle;
-    height: 27px; line-height: 1.25; word-break: break-word;
+    border: 1px solid #222; padding: 5px 8px; vertical-align: middle;
+    height: 30px; line-height: 1.3; word-break: break-word;
   }
   .report-table th {
     background: #fff; font-weight: 700; text-align: center; color: #111; font-size: 12px;
@@ -161,17 +161,20 @@
   .report-table td {
     text-align: center; color: #111; font-weight: 500;
   }
-  .report-table td.left { text-align: left; padding-left: 10px; }
+  .report-table td.left { text-align: left; padding-left: 12px; }
   .report-table td.sec-gray {
     background: #c8c8c8; font-weight: 800; font-size: 13px; letter-spacing: 0.4px;
-    height: 26px;
+    height: 28px;
   }
-  .report-table td.sec-white {
-    background: #fff; font-weight: 800; font-size: 13.5px; letter-spacing: 0.4px;
-    height: 27px;
+  .report-table td.sec-gray.left {
+    text-align: left; padding-left: 12px;
   }
   .report-table td.hl-yellow {
     background: #ffff80; font-weight: 700;
+  }
+  .report-table td.remark-cell {
+    text-align: left; vertical-align: top; padding: 8px 12px;
+    height: 82px; white-space: pre-wrap; line-height: 1.45;
   }
   .report-table [contenteditable="true"]:focus {
     outline: 2px solid #2563eb; background: #eff6ff;
@@ -179,28 +182,25 @@
 
   /* 상단 헤더 셀 */
   .hdr-logo {
-    padding: 6px 8px !important; text-align: center; vertical-align: middle;
+    padding: 8px 10px !important; text-align: center; vertical-align: middle;
   }
   .hdr-logo img {
-    max-height: 52px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;
+    max-height: 54px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;
   }
   .hdr-title-top {
-    font-size: 16.5px; font-weight: 800; letter-spacing: 0.5px;
-    border-bottom: none !important; padding-top: 6px !important; padding-bottom: 2px !important;
-    height: 32px !important;
+    font-size: 17px; font-weight: 800; letter-spacing: 0.6px;
+    border-bottom: none !important; padding-top: 8px !important; padding-bottom: 2px !important;
+    height: 34px !important;
   }
   .hdr-title-bot {
-    font-size: 21px; font-weight: 900; letter-spacing: 0.6px;
-    border-top: none !important; padding-top: 2px !important; padding-bottom: 6px !important;
-    height: 36px !important;
-  }
-  .doc-mini {
-    font-size: 11.5px; font-weight: 700;
+    font-size: 22px; font-weight: 900; letter-spacing: 0.8px;
+    border-top: none !important; padding-top: 2px !important; padding-bottom: 8px !important;
+    height: 38px !important;
   }
 
   /* 그래프 셀 */
   .graph-cell {
-    padding: 10px 14px 8px !important; background: #fff; height: 470px !important;
+    padding: 10px 14px 8px !important; background: #fff; height: 500px !important;
     user-select: none;
   }
   .graph-cell svg { width: 100%; height: 100%; display: block; touch-action: none; }
@@ -212,20 +212,45 @@
 
   /* 하단 회사명 */
   .sheet-footer {
-    margin-top: 6px; text-align: right; font-size: 12px; font-weight: 700; color: #111;
+    margin-top: 7px; text-align: right; font-size: 12px; font-weight: 700; color: #111;
     padding-right: 4px;
   }
 
   @media print {
-    body { background: #fff; padding: 0; }
-    .no-print { display: none !important; }
-    .sheet-wrap { max-width: none; overflow: visible; }
-    .sheet {
-      width: 100%; min-height: auto; border: none; box-shadow: none;
-      padding: 0; margin: 0;
+    html, body {
+      width: 210mm;
+      height: 296mm;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      overflow: hidden !important;
     }
-    .report-table th, .report-table td { height: 25px; }
-    .graph-cell { height: 455px !important; }
+    .no-print { display: none !important; }
+    .sheet-wrap {
+      width: 210mm;
+      height: 296mm;
+      max-width: none;
+      margin: 0;
+      padding: 0 11mm;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sheet {
+      width: 100%;
+      max-width: 188mm;
+      min-height: auto;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      margin: 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .report-table th, .report-table td { height: 29px; }
+    .report-table td.remark-cell { height: 80px; }
+    .graph-cell { height: 495px !important; }
   }
 </style>
 </head>
@@ -255,7 +280,7 @@
   <div class="editor-header">
     <h2>⚙️ 시험 데이터 · 범위 실시간 수정 (인쇄 시 출력되지 않음)</h2>
     <div class="toolbar-group">
-      <button type="button" class="btn btn-sm" id="shape222Btn" title="끝부분이 내려오는 222 표준 곡선 형태로 다듬기">✨ 222 표준 곡선으로 다듬기</button>
+      <button type="button" class="btn btn-sm" id="shape222Btn" title="끝부분이 내려오는 표준 곡선 형태로 다듬기">✨ 표준 곡선으로 다듬기</button>
       <button type="button" class="btn btn-sm" id="resetDataBtn">↺ 원본 값으로 전체 복원</button>
     </div>
   </div>
@@ -263,18 +288,18 @@
     <div class="field">
       <label>압력 단위 (Unit)</label>
       <select id="edUnit">
+        <option value="kg/cm²" selected>kg/cm²</option>
         <option value="bar">bar</option>
         <option value="MPa">MPa</option>
-        <option value="kg/cm²">kg/cm²</option>
       </select>
       <div class="presets">
+        <button type="button" class="chip" data-unit="kg/cm²">kg/cm²</button>
         <button type="button" class="chip" data-unit="bar">bar</button>
         <button type="button" class="chip" data-unit="MPa">MPa</button>
-        <button type="button" class="chip" data-unit="kg/cm²">kg/cm²</button>
       </div>
     </div>
     <div class="field">
-      <label>압력 범위 (Y축 최대, <span class="unit-txt">bar</span>)</label>
+      <label>압력 범위 (Y축 최대, <span class="unit-txt">kg/cm²</span>)</label>
       <input type="number" id="edYMax" step="1" min="0.5">
       <div class="presets">
         <button type="button" class="chip" data-ymax="3">3</button>
@@ -308,6 +333,13 @@
         <button type="button" class="chip" data-tol="5">±5%</button>
       </div>
     </div>
+    <div class="field">
+      <label>시험자 / 시험일자 (DATE)</label>
+      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:5px;">
+        <input type="text" id="edTestedBy" placeholder="이동원팀장">
+        <input type="text" id="edDate" placeholder="2026.12.24">
+      </div>
+    </div>
   </div>
 
   <!-- 1포인트 시험 수치 카드 -->
@@ -318,23 +350,31 @@
     </div>
     <div class="point-inputs">
       <div>
-        <label class="lbl-pop">파핑 프레셔 (파랑, <span class="unit-txt">bar</span>)</label>
+        <label class="lbl-pop">파핑 프레셔 (파랑, <span class="unit-txt">kg/cm²</span>)</label>
         <input type="number" id="edPopPress" step="0.01" min="0">
       </div>
       <div>
-        <label class="lbl-res">리셋 프레셔 (보라, <span class="unit-txt">bar</span>)</label>
+        <label class="lbl-pop">파핑 시간 (sec)</label>
+        <input type="number" id="edPopTime" step="0.1" min="0">
+      </div>
+      <div>
+        <label class="lbl-res">리셋 프레셔 (보라, <span class="unit-txt">kg/cm²</span>)</label>
         <input type="number" id="edReseatPress" step="0.01" min="0">
       </div>
       <div>
-        <label class="lbl-leak">기밀시험 압력 (초록, <span class="unit-txt">bar</span>)</label>
+        <label class="lbl-res">리셋 시간 (sec)</label>
+        <input type="number" id="edReseatTime" step="0.1" min="0">
+      </div>
+      <div>
+        <label class="lbl-leak">기밀시험 압력 (표 연동)</label>
         <input type="number" id="edLeakPress" step="0.01" min="0">
       </div>
       <div>
-        <label class="lbl-time">시간 이동 (sec)</label>
+        <label class="lbl-time">전체 시간 이동 (sec)</label>
         <input type="number" id="edTimeShift" step="1">
       </div>
       <div>
-        <label class="lbl-time">SENSOR T/Y (<span class="unit-txt">bar</span>)</label>
+        <label class="lbl-time">SENSOR T/Y (<span class="unit-txt">kg/cm²</span>)</label>
         <input type="number" id="edSensor" step="1" min="0.1">
       </div>
     </div>
@@ -347,7 +387,7 @@
   <div class="mode-tabs">
     <button type="button" class="mode-btn active" data-mode="reshape">🎯 꼭짓점 클릭·드래그 변형</button>
     <button type="button" class="mode-btn" data-mode="draw">✏️ 클릭-클릭으로 빨간선 그리기</button>
-    <button type="button" class="mode-btn" data-mode="pick">📍 파핑/리셋/기밀 위치 클릭 지정</button>
+    <button type="button" class="mode-btn" data-mode="pick">📍 파핑/리셋 위치 클릭 지정</button>
   </div>
   <div class="toolbar-group" id="drawActions" style="display:none;">
     <button type="button" class="btn btn-sm" id="undoPtBtn">↩ 마지막 점 되돌리기</button>
@@ -366,8 +406,8 @@
     <div class="empty-state">
       <img class="empty-logo" src="data:image/png;base64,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" alt="(주)비에스알이앤지 로고">
       <div style="font-size:18px;font-weight:700;color:#1e293b;margin-bottom:8px;">안전밸브 시험 원본파일(.CFG)을 불러와 주세요</div>
-      <div>.CFG 파일을 끌어다 놓거나, 상단의 <b>📝 빈 성적서로 시작</b>을 눌러 222 성적서 양식을 바로 작성할 수 있습니다.</div>
-      <div style="margin-top:8px;font-size:12px;">※ 모든 항목 직접 수정 · 그래프 클릭/드래그 조절 · A4 세로 1장 PDF 저장을 지원합니다.</div>
+      <div>.CFG 파일을 끌어다 놓거나, 상단의 <b>📝 빈 성적서로 시작</b>을 눌러 성적서 양식을 바로 작성할 수 있습니다.</div>
+      <div style="margin-top:8px;font-size:12px;">※ 모든 항목 직접 수정 · 그래프 클릭/드래그 조절 · A4 세로 정중앙 PDF 저장을 지원합니다.</div>
     </div>
   </div>
 </div>
@@ -396,7 +436,7 @@ let customLogo = localStorage.getItem('bsr_logo_dataurl') || '';
 let editMode = 'reshape';  // 'reshape' | 'draw' | 'pick'
 let selectedKnot = null;   // knotKey
 let draggingKnot = null;   // knotKey
-let pickStep = 'pop';      // 'pop' | 'reseat' | 'leak'
+let pickStep = 'pop';      // 'pop' | 'reseat'
 let hoverPos = null;       // { t, y }
 let chartLayout = null;
 
@@ -484,7 +524,6 @@ function extractKnotsFromCfg(ts, ys, kv) {
   let popPress = Number.isFinite(testP) ? testP : maxY;
   let popIdx = peakIdx;
 
-  // SET_P_SEC / END_P_SEC 해석: 둘 중 높은 값이 파핑, 뒤쪽 낮은 값이 복좌인 경우 자동 반영
   let reseatPress = Number((popPress * 0.96).toFixed(2));
   let resIdx = Math.min(ys.length - 1, peakIdx + 10);
 
@@ -497,7 +536,6 @@ function extractKnotsFromCfg(ts, ys, kv) {
     } else if (endY > setY) {
       popPress = Number.isFinite(testP) ? testP : endY;
       if (Number.isFinite(endX)) popIdx = clamp(Math.round(endX * 10), startIdx + 1, ys.length - 2);
-      // 최고점 이후 곡선에서 처음 유의미하게 내려온 지점(약 96%) 탐색
       const targetRes = popPress * 0.96;
       let foundRes = -1;
       for (let i = popIdx + 1; i < ys.length; i++) {
@@ -531,19 +569,17 @@ function initStateFromCfg(parsed) {
   const { kv, ts, ys } = parsed;
   const { origKnots, popPress, reseatPress, leakPress } = extractKnotsFromCfg(ts, ys, kv);
   const designSet = parseFloat(kv.DESIGN_SET_PRESS) || popPress;
-  const unit = kv.TTTT || 'bar';
+  // 기본 압력단위는 kg/cm² (상단에서 bar / MPa 선택 가능)
+  const unit = 'kg/cm²';
   const maxT = ts[ts.length - 1] || 60;
   const timeMax = Math.max(60, Math.ceil(maxT / 10) * 10);
   const yMax = suggestYMax(Math.max(designSet, popPress));
   const sensor = suggestSensor(Math.max(designSet, popPress));
 
   return {
-    docNo: 'BSR-020',
-    pageNo: '1',
     customer: kv.Customer || '',
     location: kv.Location || '',
     valveNo: kv.Model_NAME || '',
-    valveSn: '',
     valveType: kv.Valve_Type || '',
     manufacturer: kv.Manufacture || '',
     size: kv.SIZE_RATING || '',
@@ -551,21 +587,17 @@ function initStateFromCfg(parsed) {
     unit,
     tolPct: 3,
     tolTextOverride: null,
-    parts: {
-      body: '양호', spring: '양호', bonnet: '양호', spindle: '양호',
-      nozzle: '양호', ring: '양호', disc: '양호', other: ''
-    },
     testFluid: kv.Test_Medium || 'N2',
     popPress: Number(popPress.toFixed(2)),
     reseatPress: Number(reseatPress.toFixed(2)),
     leakPress: Number(leakPress.toFixed(2)),
     sensor,
+    remark: '',
     yMax,
     timeMax,
     timeShift: 0,
-    testedBy: '',
+    testedBy: '이동원팀장',
     date: formatCfgDate(kv.Test_Date),
-    witnessBy: '',
     companyFooter: '(주)비에스알이앤지 (BSR ENG Co., Ltd.)',
     origT: ts,
     origY: ys,
@@ -587,34 +619,27 @@ function createBlankState() {
   const now = new Date();
   const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
   return {
-    docNo: 'BSR-020',
-    pageNo: '1',
     customer: '',
     location: '',
     valveNo: '',
-    valveSn: '',
     valveType: 'Conventional',
     manufacturer: '',
     size: '25A',
     designSet: 10,
-    unit: 'bar',
+    unit: 'kg/cm²',
     tolPct: 3,
     tolTextOverride: null,
-    parts: {
-      body: '양호', spring: '양호', bonnet: '양호', spindle: '양호',
-      nozzle: '양호', ring: '양호', disc: '양호', other: ''
-    },
     testFluid: 'N2',
     popPress: 9.95,
     reseatPress: 9.55,
     leakPress: 9.20,
     sensor: 20,
+    remark: '',
     yMax: 20,
     timeMax: 60,
     timeShift: 0,
-    testedBy: '',
+    testedBy: '이동원팀장',
     date: dateStr,
-    witnessBy: '',
     companyFooter: '(주)비에스알이앤지 (BSR ENG Co., Ltd.)',
     origT: null,
     origY: null,
@@ -632,7 +657,6 @@ function createBlankState() {
   };
 }
 
-// 222 표준 곡선(상승 -> 파핑 -> 복좌 -> 기밀유지 -> 0 하강) 형태로 다듬기
 function convertToStandard222Shape() {
   const tPop = clamp(state.knots.pop.t || 10, 4, state.timeMax * 0.45);
   const tStart = Math.max(0.5, tPop - Math.min(8, tPop * 0.75));
@@ -663,7 +687,6 @@ function syncKnotsFromPressures() {
 function computeCurveGeometry() {
   const shift = state.timeShift;
 
-  // 1) 클릭-클릭 직접 그리기
   if (state.customPoints && state.customPoints.length > 0) {
     const pts = state.customPoints.map(pt => ({ t: pt.t + shift, y: Math.max(0, pt.y) }));
     const tArr = [0], yArr = [0];
@@ -674,13 +697,10 @@ function computeCurveGeometry() {
 
   const k = state.knots;
 
-  // 2) 빈 성적서 또는 222 표준 곡선 모드 -> 6개 꼭짓점으로 부드러운 상승 + 깔끔한 단차
   if (state.useStandardShape || !state.origT || !state.origY || !state.origKnots) {
     const tArr = [0];
     const yArr = [0];
-    // 시작점까지 0
     if (k.start.t + shift > 0) { tArr.push(k.start.t + shift); yArr.push(0); }
-    // 시작 -> 파핑 구간 자연스러운 상승 곡선 (12분할)
     for (let i = 1; i <= 12; i++) {
       const u = i / 12;
       const tt = k.start.t + (k.pop.t - k.start.t) * u;
@@ -688,13 +708,11 @@ function computeCurveGeometry() {
       tArr.push(tt + shift);
       yArr.push(yy);
     }
-    // 파핑 -> 복좌 -> 기밀1 -> 기밀2 -> 종료
     tArr.push(k.reseat.t + shift, k.leak1.t + shift, k.leak2.t + shift, k.end.t + shift);
     yArr.push(k.reseat.y, k.leak1.y, k.leak2.y, k.end.y);
     return { t: tArr, y: yArr, isCustom: false };
   }
 
-  // 3) 원본 .CFG 곡선을 6개 꼭짓점에 맞춰 구간별 워핑
   const ok = state.origKnots;
   const oT = state.origT;
   const oY = state.origY;
@@ -741,15 +759,18 @@ function calcNiceStep(maxVal, targetTicks) {
 }
 
 function buildChartSvg() {
-  const svgW = 730, svgH = 450;
-  const padTop = 18, padBottom = 46, padLeft = 62, padRight = 20;
+  const svgW = 730, svgH = 475;
+  const padTop = 20, padBottom = 46, padLeft = 64, padRight = 22;
   const plotW = svgW - padLeft - padRight;
   const plotH = svgH - padTop - padBottom;
 
   const yMax = Math.max(0.5, Number(state.yMax) || 20);
-  const yStep = calcNiceStep(yMax, 14);
+  const yStep = calcNiceStep(yMax, 10);
+  const yHalf = yStep / 2;
+
   const xMax = Math.max(10, Number(state.timeMax) || 60);
   const xStep = calcNiceStep(xMax, 12);
+  const xHalf = xStep / 2;
 
   const X = t => padLeft + (t / xMax) * plotW;
   const Y = y => padTop + plotH - (Math.max(0, y) / yMax) * plotH;
@@ -760,56 +781,85 @@ function buildChartSvg() {
   const clipId = 'clip_main_plot';
   const defs = `<clipPath id="${clipId}"><rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}"/></clipPath>`;
 
-  // 외곽 박스 (222 양식처럼 그래프 전체 박스 테두리)
+  // 외곽 박스 테두리
   out += `<rect x="4" y="4" width="${svgW - 8}" height="${svgH - 8}" fill="#fff" stroke="#222" stroke-width="1"/>`;
 
-  // 플롯 영역 테두리
-  out += `<rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}" fill="#fff" stroke="#475569" stroke-width="1"/>`;
+  // 플롯 영역 배경
+  out += `<rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}" fill="#fff"/>`;
 
-  // 가로 격자 + Y축 눈금
+  // 가로 격자 (보조 눈금=연한줄·숫자없음 / 주요 눈금=진한줄·숫자표기)
   const yDec = yStep < 1 ? 1 : 0;
-  for (let y = 0; y <= yMax + yStep * 0.01; y += yStep) {
-    if (y > yMax + 1e-6) break;
+  const yMaxSteps = Math.floor((yMax + 1e-6) / yHalf);
+  for (let m = 0; m <= yMaxSteps; m++) {
+    const y = m * yHalf;
     const yy = Y(y);
-    out += `<line x1="${padLeft}" y1="${yy}" x2="${padLeft + plotW}" y2="${yy}" stroke="#9ca3af" stroke-width="0.7"/>`;
-    out += `<text x="${padLeft - 7}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#111">${Number(y.toFixed(yDec))}</text>`;
+    const isMajor = (m % 2 === 0);
+    out += `<line x1="${padLeft}" y1="${yy}" x2="${padLeft + plotW}" y2="${yy}" stroke="${isMajor ? '#64748b' : '#d1d5db'}" stroke-width="${isMajor ? 0.95 : 0.55}"/>`;
+    if (isMajor) {
+      out += `<text x="${padLeft - 7}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#111">${Number(y.toFixed(yDec))}</text>`;
+    }
   }
 
-  // 세로 격자 + X축 눈금
-  for (let t = 0; t <= xMax + xStep * 0.01; t += xStep) {
-    if (t > xMax + 1e-6) break;
+  // 세로 격자 (보조 눈금=연한줄·숫자없음 / 주요 눈금=진한줄·숫자표기)
+  const xDec = xStep < 1 ? 1 : 0;
+  const xMaxSteps = Math.floor((xMax + 1e-6) / xHalf);
+  for (let m = 0; m <= xMaxSteps; m++) {
+    const t = m * xHalf;
     const xx = X(t);
-    out += `<line x1="${xx}" y1="${padTop}" x2="${xx}" y2="${padTop + plotH}" stroke="#9ca3af" stroke-width="0.7"/>`;
-    out += `<text x="${xx}" y="${padTop + plotH + 16}" text-anchor="middle" font-size="11" fill="#111">${Math.round(t)}</text>`;
+    const isMajor = (m % 2 === 0);
+    out += `<line x1="${xx}" y1="${padTop}" x2="${xx}" y2="${padTop + plotH}" stroke="${isMajor ? '#64748b' : '#d1d5db'}" stroke-width="${isMajor ? 0.95 : 0.55}"/>`;
+    if (isMajor) {
+      out += `<text x="${xx}" y="${padTop + plotH + 16}" text-anchor="middle" font-size="11" fill="#111">${Number(t.toFixed(xDec))}</text>`;
+    }
   }
+
+  // 플롯 영역 외곽선 (격자 위에 선명하게)
+  out += `<rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}" fill="none" stroke="#334155" stroke-width="1.1"/>`;
 
   // 축 제목
   out += `<text x="${padLeft + plotW / 2}" y="${svgH - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#111">Time (sec)</text>`;
   out += `<text x="20" y="${padTop + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#111" transform="rotate(-90 20 ${padTop + plotH / 2})">PRESSURE (${esc(state.unit)})</text>`;
 
-  // 빨간 곡선
+  // 빨간 측정 곡선
   const geom = computeCurveGeometry();
   const pts = geom.t.map((t, i) => `${X(t).toFixed(1)},${Y(geom.y[i]).toFixed(1)}`).join(' ');
   out += `<g clip-path="url(#${clipId})"><polyline fill="none" stroke="#e11d1d" stroke-width="1.8" points="${pts}"/></g>`;
 
-  // 222 양식 수치 라벨: 파핑(파랑), 리셋(보라), 기밀(초록)
+  // 파핑 프레셔(파랑) & 리셋 프레셔(보라): 해당 위치 세로 기준선 + 마커 + (시간, 압력) 표기
+  // (기밀시험 압력 초록색 숫자는 그래프에서 표시하지 않음)
   const k = state.knots;
   const shift = state.timeShift;
+  const popTime = Math.max(0, k.pop.t + shift);
+  const resTime = Math.max(0, k.reseat.t + shift);
+
   if (state.popPress > 0) {
-    const px = clamp(X(k.pop.t + shift) - 6, padLeft + 26, padLeft + plotW - 10);
-    const py = clamp(Y(state.popPress) - 7, padTop + 14, padTop + plotH - 6);
-    out += `<text x="${px}" y="${py}" text-anchor="end" font-size="12" font-weight="800" fill="#0000ff">${fmtP(state.popPress, 2)}</text>`;
+    const popX = X(clamp(popTime, 0, xMax));
+    const popY = Y(clamp(state.popPress, 0, yMax));
+    // 파랑 세로 기준선
+    out += `<line x1="${popX.toFixed(1)}" y1="${padTop}" x2="${popX.toFixed(1)}" y2="${padTop + plotH}" stroke="#1d4ed8" stroke-width="1.25"/>`;
+    out += `<circle cx="${popX.toFixed(1)}" cy="${popY.toFixed(1)}" r="3.2" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>`;
+
+    const popLabel = `(${popTime.toFixed(2)}, ${fmtP(state.popPress, 2)})`;
+    const flipRight = (popX - padLeft) < 88;
+    const lx = flipRight ? (popX + 6) : (popX - 6);
+    const anchor = flipRight ? 'start' : 'end';
+    const ly = clamp(popY - 9, padTop + 14, padTop + plotH - 8);
+    out += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="800" fill="#1d4ed8" stroke="#fff" stroke-width="3" paint-order="stroke">${popLabel}</text>`;
   }
+
   if (state.reseatPress > 0) {
-    const rx = clamp(X(k.reseat.t + shift) + 7, padLeft + 10, padLeft + plotW - 26);
-    const ry = clamp(Y(state.reseatPress) - 5, padTop + 14, padTop + plotH - 6);
-    out += `<text x="${rx}" y="${ry}" text-anchor="start" font-size="12" font-weight="800" fill="#800080">${fmtP(state.reseatPress, 2)}</text>`;
-  }
-  if (state.leakPress > 0) {
-    const lxMid = (k.leak1.t + k.leak2.t) / 2 + shift;
-    const lx = clamp(X(lxMid), padLeft + 24, padLeft + plotW - 24);
-    const ly = clamp(Y(state.leakPress) - 7, padTop + 14, padTop + plotH - 6);
-    out += `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="12" font-weight="800" fill="#008000">${fmtP(state.leakPress, 2)}</text>`;
+    const resX = X(clamp(resTime, 0, xMax));
+    const resY = Y(clamp(state.reseatPress, 0, yMax));
+    // 보라 세로 기준선
+    out += `<line x1="${resX.toFixed(1)}" y1="${padTop}" x2="${resX.toFixed(1)}" y2="${padTop + plotH}" stroke="#7e22ce" stroke-width="1.25"/>`;
+    out += `<circle cx="${resX.toFixed(1)}" cy="${resY.toFixed(1)}" r="3.2" fill="#fff" stroke="#7e22ce" stroke-width="1.5"/>`;
+
+    const resLabel = `(${resTime.toFixed(2)}, ${fmtP(state.reseatPress, 2)})`;
+    const flipLeft = (padLeft + plotW - resX) < 88;
+    const lx = flipLeft ? (resX - 6) : (resX + 6);
+    const anchor = flipLeft ? 'end' : 'start';
+    const ly = clamp(resY - 4, padTop + 14, padTop + plotH - 8);
+    out += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="800" fill="#7e22ce" stroke="#fff" stroke-width="3" paint-order="stroke">${resLabel}</text>`;
   }
 
   // 화면 편집용 핸들 (인쇄 시 .no-print 자동 숨김)
@@ -824,10 +874,10 @@ function buildChartSvg() {
     } else {
       const handles = [
         { key: 'start',  color: '#475569', label: '시작' },
-        { key: 'pop',    color: '#0000ff', label: '파핑(Popping)' },
-        { key: 'reseat', color: '#800080', label: '리셋(Reseat)' },
-        { key: 'leak1',  color: '#008000', label: '기밀 시작' },
-        { key: 'leak2',  color: '#008000', label: '기밀 종료' },
+        { key: 'pop',    color: '#1d4ed8', label: '파핑(Popping)' },
+        { key: 'reseat', color: '#7e22ce', label: '리셋(Reseat)' },
+        { key: 'leak1',  color: '#64748b', label: '유지 시작' },
+        { key: 'leak2',  color: '#64748b', label: '유지 종료' },
         { key: 'end',    color: '#475569', label: '종료' }
       ];
       handles.forEach(hd => {
@@ -855,9 +905,11 @@ function buildChartSvg() {
       }
     }
   } else if (editMode === 'pick' && hoverPos) {
+    const hx = clamp(X(hoverPos.t), padLeft, padLeft + plotW);
     const hy = clamp(Y(hoverPos.y), padTop, padTop + plotH);
-    const col = pickStep === 'pop' ? '#0000ff' : (pickStep === 'reseat' ? '#800080' : '#008000');
-    out += `<line class="no-print" x1="${padLeft}" y1="${hy}" x2="${padLeft + plotW}" y2="${hy}" stroke="${col}" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+    const col = pickStep === 'pop' ? '#1d4ed8' : '#7e22ce';
+    out += `<line class="no-print" x1="${hx}" y1="${padTop}" x2="${hx}" y2="${padTop + plotH}" stroke="${col}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    out += `<line class="no-print" x1="${padLeft}" y1="${hy}" x2="${padLeft + plotW}" y2="${hy}" stroke="${col}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
   }
 
   return `<svg id="reportSvg" viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${out}</svg>`;
@@ -886,13 +938,11 @@ function updateModeUI() {
   $('drawActions').style.display = (editMode === 'draw') ? 'flex' : 'none';
 
   const guides = {
-    reshape: '🔴 <b>빨간선 변형:</b> 점(⚪시작·🔵파핑·🟣리셋·🟢기밀시작/종료·⚪종료)을 <b>드래그</b>하거나 그래프 안을 <b>클릭</b>하면 가까운 점이 이동합니다.',
+    reshape: '🔴 <b>빨간선 변형:</b> 점(⚪시작·🔵파핑·🟣리셋·⚪유지구간·⚪종료)을 <b>드래그</b>하거나 그래프 안을 <b>클릭</b>하면 가까운 점이 이동합니다.',
     draw: '✏️ <b>클릭-클릭 새로 그리기:</b> 그래프 안에서 원하는 위치를 <b>클릭 → 클릭 → 클릭</b>할 때마다 빨간선이 새로 그려집니다.',
     pick: pickStep === 'pop'
-      ? '📍 <b>1단계 [🔵 파핑 프레셔]:</b> 그래프에서 분출 압력 위치를 클릭하세요.'
-      : (pickStep === 'reseat'
-        ? '📍 <b>2단계 [🟣 리셋 프레셔]:</b> 그래프에서 복좌 압력 위치를 클릭하세요.'
-        : '📍 <b>3단계 [🟢 기밀시험 압력]:</b> 그래프에서 기밀 유지 압력 위치를 클릭하세요.')
+      ? '📍 <b>1단계 [🔵 파핑 프레셔]:</b> 그래프에서 분출 압력(시간, 압력) 위치를 클릭하세요.'
+      : '📍 <b>2단계 [🟣 리셋 프레셔]:</b> 그래프에서 복좌 압력(시간, 압력) 위치를 클릭하세요.'
   };
   $('modeGuideText').innerHTML = guides[editMode];
 }
@@ -911,8 +961,12 @@ function syncEditorUI() {
   setIfNotFocused('edTimeMax', state.timeMax);
   setIfNotFocused('edDesignSet', state.designSet);
   setIfNotFocused('edTolPct', state.tolPct);
+  setIfNotFocused('edTestedBy', state.testedBy);
+  setIfNotFocused('edDate', state.date);
   setIfNotFocused('edPopPress', state.popPress);
+  setIfNotFocused('edPopTime', Number((state.knots.pop.t + state.timeShift).toFixed(2)));
   setIfNotFocused('edReseatPress', state.reseatPress);
+  setIfNotFocused('edReseatTime', Number((state.knots.reseat.t + state.timeShift).toFixed(2)));
   setIfNotFocused('edLeakPress', state.leakPress);
   setIfNotFocused('edTimeShift', state.timeShift);
   setIfNotFocused('edSensor', state.sensor);
@@ -935,7 +989,7 @@ function renderSheet() {
   const tolText = state.tolTextOverride || `${fmtFixed(m.tolLo, 2)} ${u}  ~  ${fmtFixed(m.tolHi, 2)} ${u}`;
   const leakText = `${fmtP(state.leakPress, 2)} ${u} (${fmtFixed(m.pop90, 2)} ${u}, 90% OF POP Pr)`;
   const reseatText = `${fmtP(state.reseatPress, 2)} ${u}  /  ${fmtFixed(m.bd, 1)} %`;
-  const testedDateText = state.testedBy ? `${state.testedBy} / ${state.date}` : state.date;
+  const testedDateText = state.date ? `${state.testedBy} / ${state.date}` : state.testedBy;
 
   $('sheet').innerHTML = `
     <table class="report-table">
@@ -949,28 +1003,22 @@ function renderSheet() {
       <tbody>
         <tr>
           <td rowspan="2" class="hdr-logo" id="logoBox">${getLogoHtml()}</td>
-          <td colspan="2" class="hdr-title-top" contenteditable="true">INSPECTION &amp; TEST REPORT</td>
-          <th class="doc-mini">DOC. NO.</th>
-          <td contenteditable="true" data-field="docNo">${esc(state.docNo)}</td>
+          <td colspan="4" class="hdr-title-top" contenteditable="true">INSPECTION &amp; TEST REPORT</td>
         </tr>
         <tr>
-          <td colspan="2" class="hdr-title-bot" contenteditable="true">SAFETY &amp; RELIEF VALVE</td>
-          <th class="doc-mini">PAGE NO.</th>
-          <td contenteditable="true" data-field="pageNo">${esc(state.pageNo)}</td>
+          <td colspan="4" class="hdr-title-bot" contenteditable="true">SAFETY &amp; RELIEF VALVE</td>
         </tr>
         <tr>
           <th>CUSTOMER/UNIT</th>
-          <td contenteditable="true" data-field="customer">${esc(state.customer)}</td>
-          <th>LOCATION</th>
-          <td colspan="2" contenteditable="true" data-field="location">${esc(state.location)}</td>
+          <td colspan="4" class="left" contenteditable="true" data-field="customer">${esc(state.customer)}</td>
         </tr>
 
         <tr><td colspan="5" class="sec-gray">VALVE SPECIFICATION</td></tr>
         <tr>
-          <th>VALVE NO.</th>
+          <th>ITEM NO.</th>
           <td contenteditable="true" data-field="valveNo">${esc(state.valveNo)}</td>
-          <th>VALVE S/N</th>
-          <td colspan="2" contenteditable="true" data-field="valveSn">${esc(state.valveSn)}</td>
+          <th>LOCATION</th>
+          <td colspan="2" contenteditable="true" data-field="location">${esc(state.location)}</td>
         </tr>
         <tr>
           <th>VALVE TYPE</th>
@@ -984,33 +1032,6 @@ function renderSheet() {
           <th>DESIGN SET Pr'</th>
           <td contenteditable="true" data-field="designSet">${fmtP(state.designSet, 2)}</td>
           <td contenteditable="true" data-field="unit">${esc(u)}</td>
-        </tr>
-
-        <tr><td colspan="5" class="sec-white">INSPECTION &amp; TEST RESULT</td></tr>
-        <tr><td colspan="5" class="sec-gray">VALVE PART INSPECTION</td></tr>
-        <tr>
-          <th>BODY</th>
-          <td contenteditable="true" data-part="body">${esc(state.parts.body)}</td>
-          <th>SPRING</th>
-          <td colspan="2" contenteditable="true" data-part="spring">${esc(state.parts.spring)}</td>
-        </tr>
-        <tr>
-          <th>BONNET</th>
-          <td contenteditable="true" data-part="bonnet">${esc(state.parts.bonnet)}</td>
-          <th>SPINDLE</th>
-          <td colspan="2" contenteditable="true" data-part="spindle">${esc(state.parts.spindle)}</td>
-        </tr>
-        <tr>
-          <th>NOZZLE</th>
-          <td contenteditable="true" data-part="nozzle">${esc(state.parts.nozzle)}</td>
-          <th>LOWER / UPPER RING</th>
-          <td colspan="2" contenteditable="true" data-part="ring">${esc(state.parts.ring)}</td>
-        </tr>
-        <tr>
-          <th>DISC</th>
-          <td contenteditable="true" data-part="disc">${esc(state.parts.disc)}</td>
-          <th>OTHER</th>
-          <td colspan="2" contenteditable="true" data-part="other">${esc(state.parts.other)}</td>
         </tr>
 
         <tr><td colspan="5" class="sec-gray">VALVE FUNCTION TEST</td></tr>
@@ -1036,15 +1057,18 @@ function renderSheet() {
           <td colspan="2" class="hl-yellow" contenteditable="true" data-field="sensor">${fmtP(state.sensor, 2)} ${esc(u)}</td>
         </tr>
 
+        <tr><td colspan="5" class="sec-gray left">Remark</td></tr>
+        <tr>
+          <td colspan="5" class="remark-cell" contenteditable="true" data-field="remark">${esc(state.remark)}</td>
+        </tr>
+
         <tr>
           <td colspan="5" class="graph-cell mode-${editMode}" id="graphCell">${buildChartSvg()}</td>
         </tr>
 
         <tr>
           <th>TESTED BY / DATE</th>
-          <td contenteditable="true" data-field="testedDate">${esc(testedDateText)}</td>
-          <th>WITNESS BY / DATE</th>
-          <td colspan="2" contenteditable="true" data-field="witnessBy">${esc(state.witnessBy)}</td>
+          <td colspan="4" contenteditable="true" data-field="testedDate">${esc(testedDateText)}</td>
         </tr>
       </tbody>
     </table>
@@ -1062,19 +1086,15 @@ function bindTableEdits() {
     state.companyFooter = e.target.textContent.trim();
   });
 
-  $('sheet').querySelectorAll('td[data-part]').forEach(td => {
-    td.addEventListener('blur', () => {
-      state.parts[td.dataset.part] = td.textContent.trim();
-    });
-  });
-
   $('sheet').querySelectorAll('td[data-field]').forEach(td => {
-    td.addEventListener('keydown', e => {
-      if (e.key === 'Enter') { e.preventDefault(); td.blur(); }
-    });
+    const field = td.dataset.field;
+    if (field !== 'remark') {
+      td.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); td.blur(); }
+      });
+    }
     td.addEventListener('blur', () => {
-      const field = td.dataset.field;
-      const text = td.textContent.trim();
+      const text = field === 'remark' ? td.innerText.replace(/\r/g, '') : td.textContent.trim();
       const num = parseNum(text);
 
       if (field === 'designSet' && Number.isFinite(num) && num > 0) {
@@ -1117,7 +1137,8 @@ function bindTableEdits() {
           state.testedBy = text;
           state.date = '';
         }
-      } else if (['docNo','pageNo','customer','location','valveNo','valveSn','valveType','manufacturer','size','testFluid','witnessBy'].includes(field)) {
+        syncEditorUI();
+      } else if (['customer','location','valveNo','valveType','manufacturer','size','testFluid','remark'].includes(field)) {
         state[field] = text;
       }
     });
@@ -1207,7 +1228,7 @@ function bindChartInteractions() {
     const pos = getSvgCoords(svg, e.clientX, e.clientY);
     if (pos) {
       hoverPos = pos;
-      $('cursorHud').textContent = `Time: ${pos.t.toFixed(1)} sec | Pressure: ${pos.y.toFixed(2)} ${state.unit}`;
+      $('cursorHud').textContent = `Time: ${pos.t.toFixed(2)} sec | Pressure: ${pos.y.toFixed(2)} ${state.unit}`;
     } else {
       hoverPos = null;
     }
@@ -1280,18 +1301,10 @@ function bindChartInteractions() {
         state.knots.pop.t = pos.t - state.timeShift;
         state.knots.pop.y = pos.y;
         pickStep = 'reseat';
-      } else if (pickStep === 'reseat') {
+      } else {
         state.reseatPress = Number(pos.y.toFixed(2));
         state.knots.reseat.t = pos.t - state.timeShift;
         state.knots.reseat.y = pos.y;
-        pickStep = 'leak';
-      } else {
-        state.leakPress = Number(pos.y.toFixed(2));
-        const half = Math.max(4, (state.knots.leak2.t - state.knots.leak1.t) / 2);
-        state.knots.leak1.t = Math.max(state.knots.reseat.t + 0.5, pos.t - state.timeShift - half);
-        state.knots.leak2.t = Math.min(state.timeMax, pos.t - state.timeShift + half);
-        state.knots.leak1.y = pos.y;
-        state.knots.leak2.y = pos.y;
         pickStep = 'pop';
       }
       updateModeUI();
@@ -1333,13 +1346,37 @@ $('edTolPct').addEventListener('input', e => {
   const v = parseFloat(e.target.value);
   if (Number.isFinite(v) && v >= 0) { state.tolPct = v; state.tolTextOverride = null; syncEditorUI(); renderSheet(); }
 });
+$('edTestedBy').addEventListener('input', e => {
+  state.testedBy = e.target.value;
+  const td = $('sheet').querySelector('td[data-field="testedDate"]');
+  if (td) td.textContent = state.date ? `${state.testedBy} / ${state.date}` : state.testedBy;
+});
+$('edDate').addEventListener('input', e => {
+  state.date = e.target.value;
+  const td = $('sheet').querySelector('td[data-field="testedDate"]');
+  if (td) td.textContent = state.date ? `${state.testedBy} / ${state.date}` : state.testedBy;
+});
 $('edPopPress').addEventListener('input', e => {
   const v = parseFloat(e.target.value);
   if (Number.isFinite(v) && v >= 0) { state.popPress = v; syncKnotsFromPressures(); syncEditorUI(); renderSheet(); }
 });
+$('edPopTime').addEventListener('input', e => {
+  const v = parseFloat(e.target.value);
+  if (Number.isFinite(v) && v >= 0) {
+    state.knots.pop.t = Math.max(0, v - state.timeShift);
+    renderSheet();
+  }
+});
 $('edReseatPress').addEventListener('input', e => {
   const v = parseFloat(e.target.value);
   if (Number.isFinite(v) && v >= 0) { state.reseatPress = v; syncKnotsFromPressures(); syncEditorUI(); renderSheet(); }
+});
+$('edReseatTime').addEventListener('input', e => {
+  const v = parseFloat(e.target.value);
+  if (Number.isFinite(v) && v >= 0) {
+    state.knots.reseat.t = Math.max(0, v - state.timeShift);
+    renderSheet();
+  }
 });
 $('edLeakPress').addEventListener('input', e => {
   const v = parseFloat(e.target.value);
@@ -1347,7 +1384,7 @@ $('edLeakPress').addEventListener('input', e => {
 });
 $('edTimeShift').addEventListener('input', e => {
   const v = parseFloat(e.target.value);
-  if (Number.isFinite(v)) { state.timeShift = v; renderSheet(); }
+  if (Number.isFinite(v)) { state.timeShift = v; syncEditorUI(); renderSheet(); }
 });
 $('edSensor').addEventListener('input', e => {
   const v = parseFloat(e.target.value);
@@ -1420,7 +1457,7 @@ $('clearDrawBtn').addEventListener('click', () => {
   refreshChartOnly();
 });
 
-// 222 표준 곡선 다듬기 & 원본 복원
+// 표준 곡선 다듬기 & 원본 복원
 $('shape222Btn').addEventListener('click', () => {
   if (!state) return;
   convertToStandard222Shape();
@@ -1495,7 +1532,7 @@ $('csvBtn').onclick = () => {
   const m = calcMetrics();
   const geom = computeCurveGeometry();
   let csv = '\uFEFF';
-  csv += `CUSTOMER,${state.customer},LOCATION,${state.location},VALVE NO,${state.valveNo},DATE,${state.date}\n`;
+  csv += `CUSTOMER,${state.customer},LOCATION,${state.location},ITEM NO,${state.valveNo},DATE,${state.date}\n`;
   csv += `DESIGN SET (${state.unit}),${state.designSet},POPPING,${state.popPress},RESEAT,${state.reseatPress},SEAT LEAKAGE,${state.leakPress},차압(%),${m.bd.toFixed(1)}\n\n`;
   csv += `Time(sec),Pressure(${state.unit})\n`;
   for (let i = 0; i < geom.t.length; i++) {

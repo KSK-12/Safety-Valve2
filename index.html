@@ -293,7 +293,7 @@
   .graph-cell.mode-draw svg { cursor: crosshair; }
   .graph-cell.mode-reshape svg { cursor: pointer; }
   .graph-cell.mode-pick svg { cursor: crosshair; }
-  .graph-cell.mode-bench svg { cursor: default; }
+  .graph-cell.mode-bench svg { cursor: crosshair; }
   .edit-handle { cursor: grab; transition: r 0.1s; }
   .edit-handle:hover { r: 8; }
 
@@ -525,7 +525,7 @@
     </div>
   </div>
   <div class="bench-tip">
-    <span>⌨️ <b>스페이스바</b> 누르면 30% 부하로 질소 가압 · 누른 채 <b>마우스 휠 ↑/↓</b>로 가압 속도 조절 · <b>떼면</b> 압력 하강 (분출/정지압 자동 기록)</span>
+    <span>🖱️ 그래프에서 <b>시작 시간 클릭</b> (0초~클릭 구간 0 압력선) · ⌨️ <b>스페이스바</b> 30% 가압 · <b>휠 ↑/↓</b> 속도 조절 · <b>떼면</b> 하강</span>
     <span id="benchTimeHud" style="font-family:Consolas,monospace;">t = 0.00 s</span>
   </div>
 </div>
@@ -584,8 +584,10 @@ const bench = {
   pop: null,       // { t, p }
   res: null,       // { t, p }
   hist: [],        // [[t, P], ...]
+  startT: 0,
   t: 0,
   lastSampleT: -1,
+  hasStarted: false,
   soundOn: true,
   pinned: true,
   ac: null,
@@ -820,7 +822,7 @@ function initStateFromCfg(parsed) {
   const maxT = ts[ts.length - 1] || 60;
   const timeMax = Math.max(60, Math.ceil(maxT / 10) * 10);
   const yMax = suggestYMax(Math.max(designSet, popPress));
-  const sensor = suggestSensor(Math.max(designSet, popPress));
+  const sensor = 150;
 
   return {
     customer: kv.Customer || '',
@@ -878,7 +880,7 @@ function createBlankState(forBench = false) {
     testFluid: 'N2',
     popPress: forBench ? 0 : 9.95,
     reseatPress: forBench ? 0 : 9.55,
-    sensor: 20,
+    sensor: 150,
     remark: '',
     yMax: 15,
     timeMax: 60,
@@ -1154,7 +1156,7 @@ function buildChartSvg() {
 
   let out = '';
   const clipId = 'clip_main_plot';
-  const defs = `<clipPath id="${clipId}"><rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}"/></clipPath>`;
+  const defs = `<clipPath id="${clipId}"><rect x="${padLeft - 2}" y="${padTop - 2}" width="${plotW + 4}" height="${plotH + 4}"/></clipPath>`;
 
   // 외곽 박스 테두리
   out += `<rect x="4" y="4" width="${svgW - 8}" height="${svgH - 8}" fill="#fff" stroke="#222" stroke-width="1"/>`;
@@ -1211,6 +1213,26 @@ function buildChartSvg() {
 
   // 파핑/리셋 점 및 라벨 레이어
   out += `<g id="svgMarkerLabels">${buildMarkerLabelsSvg(chartLayout)}</g>`;
+
+  // 벤치 테스트 시작 시간 가이드 및 마우스 호버 가이드 (인쇄 시 숨김)
+  if (editMode === 'bench') {
+    const startVis = (!bench.hasStarted && bench.startT > 0) ? 'visible' : 'hidden';
+    const sx = X(clamp(bench.startT + state.timeShift, 0, xMax)).toFixed(1);
+    const sy = Y(0).toFixed(1);
+    const startFlip = (parseFloat(sx) > padLeft + plotW - 95);
+    const stx = startFlip ? (parseFloat(sx) - 6).toFixed(1) : (parseFloat(sx) + 6).toFixed(1);
+    const stAnchor = startFlip ? 'end' : 'start';
+    out += `<g id="svgBenchStartGuide" class="no-print" visibility="${startVis}">`;
+    out += `<line x1="${sx}" y1="${padTop}" x2="${sx}" y2="${padTop + plotH}" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    out += `<circle cx="${sx}" cy="${sy}" r="4.8" fill="#0f766e" stroke="#fff" stroke-width="2"/>`;
+    out += `<text x="${stx}" y="${padTop + 15}" text-anchor="${stAnchor}" font-size="11.5" font-weight="800" fill="#0f766e" stroke="#fff" stroke-width="3" paint-order="stroke">시작 ${bench.startT.toFixed(1)}s (Space)</text>`;
+    out += `</g>`;
+
+    out += `<g id="svgBenchHover" class="no-print" visibility="hidden">`;
+    out += `<line id="svgBenchHoverLine" x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>`;
+    out += `<text id="svgBenchHoverTxt" x="${padLeft + 6}" y="${padTop + plotH - 8}" text-anchor="start" font-size="11" font-weight="700" fill="#334155" stroke="#fff" stroke-width="3" paint-order="stroke"></text>`;
+    out += `</g>`;
+  }
 
   // 벤치 테스트 실시간 현재 포인트 표시 (인쇄 시 숨김)
   const liveVis = (editMode === 'bench' && (bench.held || bench.P > 0)) ? 'visible' : 'hidden';
@@ -1313,7 +1335,7 @@ function updateModeUI() {
   $('benchPanel').style.display = (editMode === 'bench') ? 'flex' : 'none';
 
   const guides = {
-    bench: '🧪 <b>벤치 테스트 실시간 가압:</b> <b>스페이스바</b>를 누르면 30% 부하로 압력이 상승하고, 누른 채 <b>마우스 휠</b>로 속도를 조절하며, <b>떼면</b> 압력이 하강합니다.',
+    bench: '🧪 <b>벤치 테스트 실시간 가압:</b> 그래프에서 <b>시작 시간(예: 10초)을 클릭</b>하면 0초~클릭 지점까지 0 압력 빨간선이 그어집니다. 그다음 <b>스페이스바</b>를 누르면 30% 부하로 가압, 누른 채 <b>마우스 휠</b>로 속도 조절, <b>떼면</b> 압력이 하강합니다.',
     reshape: '🔴 <b>빨간선 변형:</b> 점(⚪시작·🔵파핑·🟣리셋·⚪유지구간·⚪종료)을 <b>드래그</b>하거나 그래프 안을 <b>클릭</b>하면 가까운 점이 이동합니다.',
     draw: '✏️ <b>클릭-클릭 새로 그리기:</b> 그래프 안에서 원하는 위치를 <b>클릭 → 클릭 → 클릭</b>할 때마다 빨간선이 새로 그려집니다.',
     pick: pickStep === 'pop'
@@ -1649,12 +1671,39 @@ function bindChartInteractions() {
       return;
     }
 
+    if (editMode === 'bench') {
+      const hg = $('svgBenchHover');
+      if (hg) {
+        if (pos && !bench.held) {
+          const ly = chartLayout;
+          const hx = clamp(ly.X(pos.t), ly.padLeft, ly.padLeft + ly.plotW);
+          const hl = $('svgBenchHoverLine');
+          const ht = $('svgBenchHoverTxt');
+          if (hl) { hl.setAttribute('x1', hx.toFixed(1)); hl.setAttribute('x2', hx.toFixed(1)); }
+          if (ht) {
+            const flip = hx > ly.padLeft + ly.plotW - 90;
+            ht.setAttribute('x', (flip ? hx - 6 : hx + 6).toFixed(1));
+            ht.setAttribute('text-anchor', flip ? 'end' : 'start');
+            ht.textContent = `클릭 시 시작: ${pos.t.toFixed(1)}s`;
+          }
+          hg.setAttribute('visibility', 'visible');
+        } else {
+          hg.setAttribute('visibility', 'hidden');
+        }
+      }
+      return;
+    }
+
     if ((editMode === 'draw' || editMode === 'pick') && pos) {
       refreshChartOnly();
     }
   });
 
   svg.addEventListener('pointerleave', () => {
+    if (editMode === 'bench') {
+      const hg = $('svgBenchHover');
+      if (hg) hg.setAttribute('visibility', 'hidden');
+    }
     if (!draggingKnot) {
       hoverPos = null;
       if (editMode === 'draw' || editMode === 'pick') refreshChartOnly();
@@ -1662,7 +1711,14 @@ function bindChartInteractions() {
   });
 
   svg.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || editMode === 'bench') return;
+    if (e.button !== 0) return;
+    if (editMode === 'bench') {
+      if (bench.held) return;
+      const pos = getSvgCoords(svg, e.clientX, e.clientY);
+      if (!pos) return;
+      setBenchStartTime(Number(pos.t.toFixed(1)));
+      return;
+    }
     const target = e.target;
 
     if (editMode === 'reshape' && target.classList && target.classList.contains('edit-handle')) {
@@ -1757,10 +1813,45 @@ function initBenchAudio() {
   s.start();
 }
 
+function setBenchStartTime(sec) {
+  if (!state) return;
+  const startSec = clamp(Number(sec) || 0, 0, Math.max(10, Number(state.timeMax) || 60));
+  const set = Math.max(0.05, Number(state.designSet) || 10);
+  bench.popP = set * (0.99 + Math.random() * 0.02); // 설정압력 ±1%
+  bench.startT = startSec;
+  bench.P = 0;
+  bench.t = startSec;
+  bench.thr = 0.3;
+  bench.held = false;
+  bench.lifted = false;
+  bench.pop = null;
+  bench.res = null;
+  bench.hasStarted = false;
+  bench.wasRunning = false;
+  bench.hist = startSec > 0 ? [[0, 0], [startSec, 0]] : [[0, 0]];
+  bench.lastSampleT = startSec;
+  bench.dirtyMarkers = true;
+
+  state.timeShift = 0;
+  state.customPoints = null;
+  state.benchCurve = {
+    t: bench.hist.map(p => p[0]),
+    y: bench.hist.map(p => p[1])
+  };
+  state.popPress = 0;
+  state.reseatPress = 0;
+  state.knots.pop = { t: 0, y: 0 };
+  state.knots.reseat = { t: 0, y: 0 };
+  refreshLiveCells();
+  syncEditorUI();
+  refreshChartOnly();
+}
+
 function benchNewValve(clearGraph = true) {
   if (!state) return;
   const set = Math.max(0.05, Number(state.designSet) || 10);
   bench.popP = set * (0.99 + Math.random() * 0.02); // 설정압력 ±1%
+  bench.startT = 0;
   bench.P = 0;
   bench.t = 0;
   bench.thr = 0.3;
@@ -1770,6 +1861,7 @@ function benchNewValve(clearGraph = true) {
   bench.res = null;
   bench.hist = [];
   bench.lastSampleT = -1;
+  bench.hasStarted = false;
   bench.wasRunning = false;
   bench.dirtyMarkers = true;
 
@@ -1990,7 +2082,7 @@ function benchFrame(now) {
     const popVal = bench.pop ? bench.pop.p : state.popPress;
     const resVal = bench.res ? bench.res.p : state.reseatPress;
     $('benchBd').textContent = (popVal > 0 && resVal > 0) ? (((popVal - resVal) / popVal) * 100).toFixed(1) + ' %' : '-';
-    $('benchTimeHud').textContent = `t = ${bench.t.toFixed(2)} s`;
+    $('benchTimeHud').textContent = `시작 ${bench.startT.toFixed(1)}s | t = ${bench.t.toFixed(2)} s`;
 
     const lampState = bench.lifted
       ? ['분출', '#dc2626']
@@ -2019,18 +2111,29 @@ requestAnimationFrame(benchFrame);
 function startBenchPress() {
   if (!state || editMode !== 'bench') return;
   initBenchAudio();
-  // 벤치 모드 첫 시작 시 기존 샘플/CFG 곡선 대신 0부터 실시간 기록 시작
-  if (bench.hist.length === 0) {
+  // 벤치 모드 첫 가압 시작 시 지정된 시작 시간(startT)부터 실시간 기록 시작
+  if (!bench.hasStarted) {
     state.timeShift = 0;
     state.customPoints = null;
-    state.benchCurve = { t: [0], y: [0] };
+    bench.t = bench.startT;
+    bench.hist = bench.startT > 0 ? [[0, 0], [bench.startT, 0]] : [[0, 0]];
+    bench.lastSampleT = bench.startT;
+    state.benchCurve = {
+      t: bench.hist.map(p => p[0]),
+      y: bench.hist.map(p => p[1])
+    };
     state.popPress = 0;
     state.reseatPress = 0;
     state.knots.pop = { t: 0, y: 0 };
     state.knots.reseat = { t: 0, y: 0 };
     const set = Math.max(0.05, Number(state.designSet) || 10);
     bench.popP = set * (0.99 + Math.random() * 0.02);
+    bench.hasStarted = true;
     bench.dirtyMarkers = true;
+    const sg = $('svgBenchStartGuide');
+    if (sg) sg.setAttribute('visibility', 'hidden');
+    const hg = $('svgBenchHover');
+    if (hg) hg.setAttribute('visibility', 'hidden');
     refreshLiveCells();
     syncEditorUI();
   }
@@ -2265,6 +2368,9 @@ $('shape222Btn').addEventListener('click', () => {
   if (!state) return;
   bench.held = false;
   bench.hist = [];
+  bench.startT = 0;
+  bench.t = 0;
+  bench.hasStarted = false;
   convertToStandard222Shape();
   syncEditorUI();
   renderSheet();
@@ -2272,6 +2378,9 @@ $('shape222Btn').addEventListener('click', () => {
 $('resetDataBtn').addEventListener('click', () => {
   bench.held = false;
   bench.hist = [];
+  bench.startT = 0;
+  bench.t = 0;
+  bench.hasStarted = false;
   state = rawCfg ? initStateFromCfg(rawCfg) : createBlankState(editMode === 'bench');
   selectedKnot = null;
   if (editMode === 'bench') {
@@ -2307,6 +2416,9 @@ function launchBlankMode() {
   $('toggleEditorBtn').textContent = '▲ 접기';
   bench.held = false;
   bench.hist = [];
+  bench.startT = 0;
+  bench.t = 0;
+  bench.hasStarted = false;
   syncEditorUI();
   updateModeUI();
   renderSheet();
@@ -2327,6 +2439,9 @@ async function openFile(file) {
     editMode = 'reshape';
     bench.held = false;
     bench.hist = [];
+    bench.startT = 0;
+    bench.t = 0;
+    bench.hasStarted = false;
     $('editorPanel').classList.remove('collapsed');
     $('toggleEditorBtn').textContent = '▲ 접기';
     syncEditorUI();

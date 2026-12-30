@@ -295,13 +295,24 @@
     font-weight: 400;
   }
   .report-table td.status-cell {
-    position: relative;
-    padding-left: 48px;
-    padding-right: 48px;
+    padding: 0 10px;
+    cursor: text;
+  }
+  .status-inner {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+  }
+  .status-inner .status-spacer {
+    display: block;
   }
   .status-cell .cell-val {
     display: inline-block;
+    justify-self: center;
     min-width: 60px;
+    text-align: center;
     outline: none;
   }
   .status-cell .cell-val:focus {
@@ -311,13 +322,12 @@
     padding: 0 4px;
   }
   .judge-tag {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
+    justify-self: end;
+    text-align: right;
     font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.2px;
+    line-height: 1;
     user-select: none;
     pointer-events: none;
   }
@@ -1404,14 +1414,49 @@ function getLogoHtml() {
   return `<img src="${src}" alt="(주)비에스알이앤지 로고">`;
 }
 
+function parsePopOverrideBounds(text) {
+  if (!text) return null;
+  const m = String(text).replace(/,/g, '').match(/(\d+(?:\.\d+)?)[^\d~-]+[~\-]\s*(\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  const lo = parseFloat(m[1]), hi = parseFloat(m[2]);
+  if (Number.isFinite(lo) && Number.isFinite(hi) && hi >= lo) return { lo, hi };
+  return null;
+}
+
+function parseResOverrideMin(text) {
+  if (!text) return null;
+  const m = String(text).replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  const minVal = parseFloat(m[1]);
+  return Number.isFinite(minVal) ? minVal : null;
+}
+
 function calcMetrics() {
   const popStd = calcPopStandard(state.designSet, state.unit);
   const resStd = calcReseatStandard(state.designSet, state.unit);
-  const actualDrop = Math.max(0, state.popPress - state.reseatPress);
-  const bdPct = state.popPress > 0 ? (actualDrop / state.popPress * 100) : 0;
-  const popPass = state.popPress > 0 && state.popPress >= popStd.lo - 1e-6 && state.popPress <= popStd.hi + 1e-6;
-  const resPass = state.reseatPress > 0 && state.reseatPress <= state.popPress + 1e-6 && actualDrop <= resStd.maxDrop + 1e-6;
-  return { popStd, resStd, actualDrop, bdPct, popPass, resPass };
+  const dP = popStd.dec;
+  const dR = resStd.dec;
+
+  const popVal = Number(Number(state.popPress || 0).toFixed(dP));
+  const resVal = Number(Number(state.reseatPress || 0).toFixed(dR));
+  const actualDrop = Math.max(0, Number((popVal - resVal).toFixed(dR)));
+  const bdPct = popVal > 0 ? (actualDrop / popVal * 100) : 0;
+
+  // 표시된 허용기준(소수점 반올림 경계값 포함)과 100% 일치하도록 판정
+  const popOv = parsePopOverrideBounds(state.tolPopOverride);
+  const popLo = popOv ? popOv.lo : Number(popStd.lo.toFixed(dP));
+  const popHi = popOv ? popOv.hi : Number(popStd.hi.toFixed(dP));
+  const popPass = popVal > 0 && popVal >= popLo - 1e-6 && popVal <= popHi + 1e-6;
+
+  const resOvMin = parseResOverrideMin(state.tolResOverride);
+  const resMin = resOvMin !== null ? resOvMin : Number(resStd.minFromSet.toFixed(dR));
+  const resMaxDrop = Number(resStd.maxDrop.toFixed(dR));
+  const resPass = resVal > 0
+    && (popVal <= 0 || resVal <= popVal + 1e-6)
+    && resVal >= resMin - 1e-6
+    && (resOvMin !== null || popVal <= 0 || actualDrop <= resMaxDrop + 1e-6);
+
+  return { popStd, resStd, actualDrop, bdPct, popPass, resPass, popLo, popHi, resMin, resMaxDrop };
 }
 
 function formatPopTolText(m) {
@@ -1570,8 +1615,11 @@ function renderSheet() {
         <tr>
           <th class="nowrap">POPPING Pr'</th>
           <td colspan="4" class="hl-yellow nowrap status-cell">
-            <span class="cell-val" contenteditable="true" data-field="popPress">${esc(popText)}</span>
-            ${judgeTagHtml(state.popPress > 0, m.popPass, 'popJudgeTag')}
+            <div class="status-inner">
+              <span class="status-spacer" aria-hidden="true"></span>
+              <span class="cell-val" contenteditable="true" data-field="popPress">${esc(popText)}</span>
+              ${judgeTagHtml(state.popPress > 0, m.popPass, 'popJudgeTag')}
+            </div>
           </td>
         </tr>
         <tr>
@@ -1581,8 +1629,11 @@ function renderSheet() {
         <tr>
           <th class="nowrap">RESEAT Pr' / 차압</th>
           <td colspan="4" class="hl-yellow nowrap status-cell">
-            <span class="cell-val" contenteditable="true" data-field="reseatText">${esc(reseatText)}</span>
-            ${judgeTagHtml(state.reseatPress > 0, m.resPass, 'resJudgeTag')}
+            <div class="status-inner">
+              <span class="status-spacer" aria-hidden="true"></span>
+              <span class="cell-val" contenteditable="true" data-field="reseatText">${esc(reseatText)}</span>
+              ${judgeTagHtml(state.reseatPress > 0, m.resPass, 'resJudgeTag')}
+            </div>
           </td>
         </tr>
         <tr>
@@ -1623,6 +1674,13 @@ function bindTableEdits() {
     state.companyFooter = e.target.textContent.trim();
   });
 
+  $('sheet').querySelectorAll('td.status-cell').forEach(td => {
+    td.addEventListener('click', e => {
+      const valEl = td.querySelector('.cell-val');
+      if (valEl && e.target !== valEl) valEl.focus();
+    });
+  });
+
   $('sheet').querySelectorAll('[data-field]').forEach(el => {
     const field = el.dataset.field;
     if (field !== 'remark') {
@@ -1658,8 +1716,12 @@ function bindTableEdits() {
         renderSheet();
       } else if (field === 'tolPopText') {
         state.tolPopOverride = text || null;
+        syncEditorUI();
+        refreshLiveCells();
       } else if (field === 'tolResText') {
         state.tolResOverride = text || null;
+        syncEditorUI();
+        refreshLiveCells();
       } else if (field === 'testedDate') {
         const parts = text.split('/');
         if (parts.length >= 2) {
@@ -2059,7 +2121,9 @@ function benchStep(dt) {
     }
   } else {
     bench.P = Math.max(0, bench.P - set * (bench.lifted ? 0.04 : 0.25) * dt);
-    if (bench.lifted && bench.P <= bench.popP * 0.95) {
+    const resStdBench = calcReseatStandard(set, state.unit);
+    const benchResTarget = Math.max(set - resStdBench.maxDrop * 0.65, bench.popP * 0.968);
+    if (bench.lifted && bench.P <= benchResTarget) {
       bench.lifted = false;
       bench.res = { t: bench.t, p: bench.P };
       bench.hist.push([bench.t, bench.P]);

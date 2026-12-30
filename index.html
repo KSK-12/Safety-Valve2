@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>안전밸브 시험 성적서 & 벤치 테스트 시뮬레이터 (BSR ENG)</title>
+<title>안전밸브 시험 성적서 &amp; 벤치 테스트 시뮬레이터 (BSR ENG)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
   @page { size: A4 portrait; margin: 0; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
-    margin: 0; padding: 16px; background: #e9edf2; color: #111;
-    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    margin: 0; padding: 16px; background: #e9edf2; color: #111111;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
     font-size: 13px;
+    -webkit-font-smoothing: antialiased;
   }
 
   /* 상단 컨트롤 바 (인쇄 시 숨김) */
@@ -28,6 +30,7 @@
   .btn {
     padding: 8px 13px; border: 1px solid #cbd5e1; background: #fff; color: #1e293b;
     border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;
+    font-family: inherit;
   }
   .btn:hover { background: #f1f5f9; }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -67,7 +70,7 @@
   }
   .field input[type="number"], .field input[type="text"], .field select {
     width: 100%; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 4px;
-    font-size: 13px; font-weight: 700; color: #0f172a; background: #fff;
+    font-size: 13px; font-weight: 700; color: #0f172a; background: #fff; font-family: inherit;
   }
   .field input:focus, .field select:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
   .auto-rule-note {
@@ -77,6 +80,7 @@
   .chip {
     border: 1px solid #cbd5e1; background: #fff; color: #334155;
     border-radius: 4px; padding: 2px 6px; font-size: 11px; cursor: pointer; font-weight: 600;
+    font-family: inherit;
   }
   .chip:hover { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
   .chip.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
@@ -104,7 +108,7 @@
   .lbl-time { color: #334155; }
   .point-inputs input {
     width: 100%; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 4px;
-    font-size: 12.5px; font-weight: 700;
+    font-size: 12.5px; font-weight: 700; font-family: inherit;
   }
   .point-inputs input:focus { outline: 2px solid #2563eb; }
   .point-calc {
@@ -123,6 +127,7 @@
   .mode-btn {
     padding: 6px 11px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
     border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 12.5px; transition: 0.15s;
+    font-family: inherit;
   }
   .mode-btn:hover { border-color: #3b82f6; color: #1e40af; }
   .mode-btn.active {
@@ -214,13 +219,20 @@
     flex-wrap: wrap; gap: 6px; font-weight: 600;
   }
 
-  /* A4 세로 성적서 시트 */
+  /* =========================================================
+     A4 세로 성적서 시트 (실제 프로그램 PDF 1:1 퀄리티 매칭)
+     기준 해상도: 794px × 1123px (210mm × 297mm @ 96DPI)
+     테이블 영역: 좌우 여백 42px(11.1mm), 상단 52px(13.8mm), 폭 710px
+     ========================================================= */
   .sheet-wrap { max-width: 860px; margin: 0 auto; overflow-x: auto; }
   .sheet {
-    width: 794px; min-height: 1040px; margin: 0 auto; background: #fff;
-    border: 1px solid #94a3b8; padding: 24px 26px 18px;
+    width: 794px; min-height: 1123px; margin: 0 auto; background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 52px 42px 48px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     display: flex; flex-direction: column;
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: #111111;
   }
   .empty-state {
     flex: 1; display: flex; flex-direction: column;
@@ -232,61 +244,136 @@
   /* 성적서 메인 테이블 */
   .report-table {
     width: 100%; border-collapse: collapse; table-layout: fixed;
-    border: 1.5px solid #111; font-size: 12.5px;
+    border: 1.5px solid #111111;
+    font-size: 12.5px;
+    color: #111111;
+    background: #ffffff;
   }
   .report-table th, .report-table td {
-    border: 1px solid #222; padding: 4px 8px; vertical-align: middle;
-    height: 28px; line-height: 1.25; word-break: break-word;
+    border: 0.8px solid #222222;
+    padding: 0 8px;
+    vertical-align: middle;
+    height: 27px;
+    line-height: 1.25;
+    word-break: break-word;
+    color: #111111;
   }
   .report-table th {
-    background: #fff; font-weight: 700; text-align: center; color: #111; font-size: 12px;
+    background: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    font-size: 12.5px;
+    letter-spacing: -0.1px;
   }
   .report-table td {
-    text-align: center; color: #111; font-weight: 500;
+    text-align: center;
+    font-weight: 400;
+    font-size: 12.5px;
+    background: #ffffff;
   }
   .report-table th.nowrap, .report-table td.nowrap {
     white-space: nowrap;
   }
-  .report-table td.left { text-align: left; padding-left: 12px; }
+  .report-table td.left {
+    text-align: left;
+    padding-left: 12px;
+  }
   .report-table td.sec-gray {
-    background: #c8c8c8; font-weight: 800; font-size: 13px; letter-spacing: 0.4px;
+    background: #c8c8c8;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0px;
     height: 27px;
+    color: #111111;
   }
   .report-table td.sec-gray.left {
-    text-align: left; padding-left: 12px;
+    text-align: left;
+    padding-left: 12px;
   }
   .report-table td.hl-yellow {
-    background: #fff; font-weight: 700;
+    background: #ffffff;
+    font-weight: 400;
   }
+  .report-table td.status-cell {
+    position: relative;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+  .status-cell .cell-val {
+    display: inline-block;
+    min-width: 60px;
+    outline: none;
+  }
+  .status-cell .cell-val:focus {
+    outline: 2px solid #2563eb;
+    background: #eff6ff;
+    border-radius: 2px;
+    padding: 0 4px;
+  }
+  .judge-tag {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .judge-tag.pass { color: #0a7a3d; }
+  .judge-tag.fail { color: #dc2626; }
+
   .report-table td.remark-cell {
-    text-align: left; vertical-align: top; padding: 7px 12px;
-    height: 70px; white-space: pre-wrap; line-height: 1.45;
+    text-align: left; vertical-align: top; padding: 6px 12px;
+    height: 68px; white-space: pre-wrap; line-height: 1.45;
   }
   .report-table [contenteditable="true"]:focus {
     outline: 2px solid #2563eb; background: #eff6ff;
   }
 
-  /* 상단 헤더 셀 */
+  /* 상단 헤더 셀 (총 높이 72px) */
   .hdr-logo {
-    padding: 8px 10px !important; text-align: center; vertical-align: middle;
+    padding: 6px 10px !important;
+    text-align: center;
+    vertical-align: middle;
+    height: 72px !important;
   }
   .hdr-logo img {
-    max-height: 54px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;
+    height: 56px;
+    max-width: 112px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
   }
   .hdr-title-top {
-    font-size: 21px; font-weight: 900; letter-spacing: 0.6px;
-    border-bottom: none !important; padding-top: 8px !important; padding-bottom: 2px !important;
-    height: 37px !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px;
+    border-bottom: none !important;
+    padding-top: 9px !important;
+    padding-bottom: 1px !important;
+    height: 39px !important;
+    line-height: 1.15 !important;
+    color: #111111;
   }
   .hdr-title-bot {
-    font-size: 18px; font-weight: 800; letter-spacing: 0.8px;
-    border-top: none !important; padding-top: 2px !important; padding-bottom: 8px !important;
-    height: 35px !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px;
+    border-top: none !important;
+    padding-top: 1px !important;
+    padding-bottom: 7px !important;
+    height: 33px !important;
+    line-height: 1.15 !important;
+    color: #111111;
   }
 
-  /* 그래프 셀 */
+  /* 그래프 셀 (외곽 셀 높이 465px, 내부 박스 686×445) */
   .graph-cell {
-    padding: 10px 14px 8px !important; background: #fff; height: 470px !important;
+    padding: 10px 12px !important;
+    background: #ffffff;
+    height: 465px !important;
     user-select: none;
   }
   .graph-cell svg { width: 100%; height: 100%; display: block; touch-action: none; }
@@ -299,45 +386,58 @@
 
   /* 하단 회사명 */
   .sheet-footer {
-    margin-top: 7px; text-align: right; font-size: 12px; font-weight: 700; color: #111;
-    padding-right: 4px;
+    margin-top: 9px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: #111111;
+    padding-right: 2px;
+    line-height: 1.2;
   }
 
   @media print {
     html, body {
       width: 210mm;
-      height: 296mm;
+      height: 297mm;
       margin: 0 !important;
       padding: 0 !important;
-      background: #fff !important;
+      background: #ffffff !important;
       overflow: hidden !important;
     }
     .no-print { display: none !important; }
     .sheet-wrap {
       width: 210mm;
-      height: 296mm;
+      height: 297mm;
       max-width: none;
       margin: 0;
-      padding: 0 11mm;
+      padding: 0;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
     }
     .sheet {
-      width: 100%;
-      max-width: 188mm;
-      min-height: auto;
+      width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
       border: none;
       box-shadow: none;
-      padding: 0;
+      padding: 13.75mm 11.11mm 12mm;
       margin: 0;
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .report-table th, .report-table td { height: 27px; }
+    .report-table {
+      width: 100%;
+      border: 1.5px solid #111111;
+    }
+    .report-table th, .report-table td {
+      border: 0.8px solid #222222;
+      height: 27px;
+    }
+    .hdr-logo { height: 72px !important; }
+    .hdr-title-top { height: 39px !important; }
+    .hdr-title-bot { height: 33px !important; }
     .report-table td.remark-cell { height: 68px; }
-    .graph-cell { height: 465px !important; }
+    .graph-cell { height: 465px !important; padding: 10px 12px !important; }
   }
 </style>
 </head>
@@ -378,27 +478,29 @@
       <div class="field">
         <label>압력 단위 (Unit)</label>
         <select id="edUnit">
-          <option value="kg/cm²" selected>kg/cm²</option>
+          <option value="Kgf/cm²" selected>Kgf/cm²</option>
+          <option value="kg/cm²">kg/cm²</option>
           <option value="bar">bar</option>
           <option value="MPa">MPa</option>
         </select>
         <div class="presets">
+          <button type="button" class="chip" data-unit="Kgf/cm²">Kgf/cm²</button>
           <button type="button" class="chip" data-unit="kg/cm²">kg/cm²</button>
           <button type="button" class="chip" data-unit="bar">bar</button>
           <button type="button" class="chip" data-unit="MPa">MPa</button>
         </div>
       </div>
       <div class="field">
-        <label>DESIGN SET Pr' (<span class="unit-txt">kg/cm²</span>)</label>
+        <label>DESIGN SET Pr' (<span class="unit-txt">Kgf/cm²</span>)</label>
         <input type="number" id="edDesignSet" step="0.1" min="0.01" title="설계 설정압력 (입력 시 허용오차 자동 계산)">
         <div class="auto-rule-note" id="autoRuleNote">자동 기준 적용 대기</div>
       </div>
       <div class="field">
-        <label>압력 범위 (Y축 최대, <span class="unit-txt">kg/cm²</span>)</label>
+        <label>압력 범위 (Y축 최대, <span class="unit-txt">Kgf/cm²</span>)</label>
         <input type="number" id="edYMax" step="1" min="0.5">
         <div class="presets">
-          <button type="button" class="chip" data-ymax="3">3</button>
           <button type="button" class="chip" data-ymax="10">10</button>
+          <button type="button" class="chip" data-ymax="14">14</button>
           <button type="button" class="chip" data-ymax="15">15</button>
           <button type="button" class="chip" data-ymax="20">20</button>
           <button type="button" class="chip" data-ymax="30">30</button>
@@ -407,8 +509,9 @@
       </div>
       <div class="field">
         <label>Time 범위 (X축 최대, sec)</label>
-        <input type="number" id="edTimeMax" step="5" min="10">
+        <input type="number" id="edTimeMax" step="5" min="5">
         <div class="presets">
+          <button type="button" class="chip" data-tmax="10">10</button>
           <button type="button" class="chip" data-tmax="30">30</button>
           <button type="button" class="chip" data-tmax="60">60</button>
           <button type="button" class="chip" data-tmax="80">80</button>
@@ -419,8 +522,8 @@
       <div class="field">
         <label>시험자 / 시험일자 (DATE)</label>
         <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:5px;">
-          <input type="text" id="edTestedBy" placeholder="이동원팀장">
-          <input type="text" id="edDate" placeholder="2026.12.24">
+          <input type="text" id="edTestedBy" placeholder="이동원">
+          <input type="text" id="edDate" placeholder="2026.12.30">
         </div>
       </div>
     </div>
@@ -436,7 +539,7 @@
       </div>
       <div class="point-inputs">
         <div>
-          <label class="lbl-pop">파핑 프레셔 (파랑, <span class="unit-txt">kg/cm²</span>)</label>
+          <label class="lbl-pop">파핑 프레셔 (파랑, <span class="unit-txt">Kgf/cm²</span>)</label>
           <input type="number" id="edPopPress" step="0.01" min="0">
         </div>
         <div>
@@ -444,7 +547,7 @@
           <input type="number" id="edPopTime" step="0.1" min="0">
         </div>
         <div>
-          <label class="lbl-res">리셋 프레셔 (보라, <span class="unit-txt">kg/cm²</span>)</label>
+          <label class="lbl-res">리셋 프레셔 (보라, <span class="unit-txt">Kgf/cm²</span>)</label>
           <input type="number" id="edReseatPress" step="0.01" min="0">
         </div>
         <div>
@@ -456,7 +559,7 @@
           <input type="number" id="edTimeShift" step="1">
         </div>
         <div>
-          <label class="lbl-time">SENSOR T/Y (<span class="unit-txt">kg/cm²</span>)</label>
+          <label class="lbl-time">SENSOR T/Y (<span class="unit-txt">Kgf/cm²</span>)</label>
           <input type="number" id="edSensor" step="1" min="0.1">
         </div>
       </div>
@@ -492,7 +595,7 @@
     </div>
     <div class="bench-center">
       <div class="bench-top-row">
-        <div class="bench-pv"><span id="benchPv">0.00</span><small id="benchUnit">kg/cm²</small></div>
+        <div class="bench-pv"><span id="benchPv">0.00</span><small id="benchUnit">Kgf/cm²</small></div>
         <span class="bench-lamp" id="benchLamp">대기</span>
       </div>
       <div class="bench-thr-row">
@@ -515,7 +618,7 @@
       <table>
         <tr>
           <td>설정압력</td>
-          <td><input type="number" id="benchSetInput" step="0.1" min="0.05"> <span class="unit-txt">kg/cm²</span></td>
+          <td><input type="number" id="benchSetInput" step="0.1" min="0.05"> <span class="unit-txt">Kgf/cm²</span></td>
         </tr>
         <tr><td>허용범위</td><td id="benchTol">-</td></tr>
         <tr><td>분출압력</td><td id="benchPop" class="c-pop">-</td></tr>
@@ -603,7 +706,6 @@ function isTypingTarget(el) {
   if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
   if (tag === 'INPUT') {
     const t = (el.type || 'text').toLowerCase();
-    // 숫자 입력창에서는 스페이스바가 필요 없으므로 바로 블러 후 가압 허용
     if (t === 'number' || t === 'range' || t === 'checkbox' || t === 'button') return false;
     return true;
   }
@@ -629,26 +731,17 @@ function suggestYMax(val) {
   if (val <= 1.2) return 3;
   if (val <= 2.5) return 5;
   if (val <= 6) return 10;
-  if (val <= 12) return 20;
+  if (val <= 10.5) return 14;
+  if (val <= 14) return 20;
   if (val <= 22) return 30;
   if (val <= 40) return 50;
-  return Math.ceil(val * 1.5 / 10) * 10;
-}
-
-function suggestSensor(val) {
-  if (val <= 1.5) return 2;
-  if (val <= 4) return 5;
-  if (val <= 8) return 10;
-  if (val <= 16) return 20;
-  if (val <= 25) return 30;
-  if (val <= 45) return 50;
-  return Math.ceil(val * 1.5 / 10) * 10;
+  return Math.ceil(val * 1.4 / 10) * 10;
 }
 
 // 파핑 프레셔 기준표 (단위: kPa {kgf/cm²}) 자동 계산
 function calcPopStandard(designSet, unit) {
   const p = Number(designSet) || 0;
-  const u = unit || 'kg/cm²';
+  const u = unit || 'Kgf/cm²';
   let t1, t2, t3, f1, f2;
 
   if (u === 'MPa') {
@@ -687,7 +780,7 @@ function calcPopStandard(designSet, unit) {
 // 리셋 프레셔 기준표 (최대 블로우다운, 단위: kPa {kgf/cm²}) 자동 계산
 function calcReseatStandard(designSet, unit) {
   const p = Number(designSet) || 0;
-  const u = unit || 'kg/cm²';
+  const u = unit || 'Kgf/cm²';
   let tLow, tMid, tHigh, fLow, fMid;
 
   if (u === 'MPa') {
@@ -818,9 +911,9 @@ function initStateFromCfg(parsed) {
   const { kv, ts, ys } = parsed;
   const { origKnots, popPress, reseatPress } = extractKnotsFromCfg(ts, ys, kv);
   const designSet = parseFloat(kv.DESIGN_SET_PRESS) || popPress;
-  const unit = 'kg/cm²';
-  const maxT = ts[ts.length - 1] || 60;
-  const timeMax = Math.max(60, Math.ceil(maxT / 10) * 10);
+  const unit = 'Kgf/cm²';
+  const maxT = ts[ts.length - 1] || 30;
+  const timeMax = Math.max(10, Math.ceil(maxT / 5) * 5);
   const yMax = suggestYMax(Math.max(designSet, popPress));
   const sensor = 150;
 
@@ -835,7 +928,7 @@ function initStateFromCfg(parsed) {
     unit,
     tolPopOverride: null,
     tolResOverride: null,
-    testFluid: kv.Test_Medium || 'N2',
+    testFluid: kv.Test_Medium || 'GAS',
     popPress: Number(popPress.toFixed(2)),
     reseatPress: Number(reseatPress.toFixed(2)),
     sensor,
@@ -843,7 +936,7 @@ function initStateFromCfg(parsed) {
     yMax,
     timeMax,
     timeShift: 0,
-    testedBy: '이동원팀장',
+    testedBy: '이동원',
     date: formatCfgDate(kv.Test_Date),
     companyFooter: '(주)비에스알이앤지 (BSR ENG Co., Ltd.)',
     origT: ts,
@@ -874,18 +967,18 @@ function createBlankState(forBench = false) {
     manufacturer: '',
     size: '25A',
     designSet: 10,
-    unit: 'kg/cm²',
+    unit: 'Kgf/cm²',
     tolPopOverride: null,
     tolResOverride: null,
-    testFluid: 'N2',
-    popPress: forBench ? 0 : 9.95,
-    reseatPress: forBench ? 0 : 9.55,
+    testFluid: 'GAS',
+    popPress: forBench ? 0 : 9.90,
+    reseatPress: forBench ? 0 : 9.60,
     sensor: 150,
     remark: '',
-    yMax: 15,
-    timeMax: 60,
+    yMax: 14,
+    timeMax: 30,
     timeShift: 0,
-    testedBy: '이동원팀장',
+    testedBy: '이동원',
     date: dateStr,
     companyFooter: '(주)비에스알이앤지 (BSR ENG Co., Ltd.)',
     origT: null,
@@ -893,11 +986,11 @@ function createBlankState(forBench = false) {
     origKnots: null,
     knots: {
       start:  { t: 2,  y: 0 },
-      pop:    { t: 10, y: forBench ? 0 : 9.95 },
-      reseat: { t: 12, y: forBench ? 0 : 9.55 },
-      hold1:  { t: 18, y: 9.20 },
-      hold2:  { t: 38, y: 9.20 },
-      end:    { t: 40, y: 0 }
+      pop:    { t: 10, y: forBench ? 0 : 9.90 },
+      reseat: { t: 12, y: forBench ? 0 : 9.60 },
+      hold1:  { t: 15, y: 9.20 },
+      hold2:  { t: 24, y: 9.20 },
+      end:    { t: 26, y: 0 }
     },
     useStandardShape: !forBench,
     customPoints: null,
@@ -970,16 +1063,16 @@ function convertBenchCurveToOrig() {
 
 function convertToStandard222Shape() {
   const basePop = state.popPress > 0 ? state.popPress : state.designSet;
-  const baseRes = state.reseatPress > 0 ? state.reseatPress : Number((basePop * 0.95).toFixed(2));
+  const baseRes = state.reseatPress > 0 ? state.reseatPress : Number((basePop * 0.96).toFixed(2));
   state.popPress = basePop;
   state.reseatPress = baseRes;
 
-  const tPop = clamp(state.knots.pop.t || 10, 4, state.timeMax * 0.45);
+  const tPop = clamp(state.knots.pop.t || (state.timeMax * 0.35), 2, state.timeMax * 0.55);
   const tStart = Math.max(0.5, tPop - Math.min(8, tPop * 0.75));
-  const tRes = Math.min(state.timeMax - 8, tPop + 1.8);
-  const tHold1 = Math.min(state.timeMax - 6, tRes + 6);
-  const tHold2 = Math.min(state.timeMax - 3, Math.max(tHold1 + 14, state.timeMax * 0.62));
-  const tEnd = Math.min(state.timeMax - 1, tHold2 + 1.5);
+  const tRes = Math.min(state.timeMax - 4, tPop + Math.max(0.8, state.timeMax * 0.05));
+  const tHold1 = Math.min(state.timeMax - 3, tRes + state.timeMax * 0.1);
+  const tHold2 = Math.min(state.timeMax - 1.5, Math.max(tHold1 + state.timeMax * 0.18, state.timeMax * 0.78));
+  const tEnd = Math.min(state.timeMax - 0.5, tHold2 + Math.max(0.8, state.timeMax * 0.04));
   const holdY = Number(Math.max(0, state.reseatPress * 0.96).toFixed(2));
 
   state.useStandardShape = true;
@@ -1076,12 +1169,21 @@ function calcNiceStep(maxVal, targetTicks) {
   const norm = raw / pow;
   let step;
   if (norm <= 1.2) step = 1;
-  else if (norm <= 2.2) step = 2;
+  else if (norm <= 2.3) step = 2;
   else if (norm <= 5.5) step = 5;
   else step = 10;
   return step * pow;
 }
 
+/* =========================================================
+   실제 프로그램 PDF와 동일한 퀄리티의 SVG 그래프 생성
+   - 내부 박스: 686 × 445 (선폭 0.8px, #222222)
+   - 플롯 영역: left 56, right 20, top 16, bottom 42 (610 × 387)
+   - 주 격자선만 표시 (#cccccc, 0.7px), 좌·하단 L자 축 (#111111, 1px)
+   - 파핑/리셋 세로선: #2563eb / #9333ea (opacity 0.51, 1px)
+   - 측정 곡선: #e11d1d (1.7px, round join/cap)
+   - 파핑/리셋 원형 마커: r=3.4, fill=#fff, stroke=#2563eb/#9333ea, lw=1.8
+   ========================================================= */
 function buildMarkerLinesSvg(ly) {
   const k = state.knots;
   const shift = state.timeShift;
@@ -1090,11 +1192,11 @@ function buildMarkerLinesSvg(ly) {
   let out = '';
   if (state.popPress > 0) {
     const popX = ly.X(clamp(popTime, 0, ly.xMax));
-    out += `<line x1="${popX.toFixed(1)}" y1="${ly.padTop}" x2="${popX.toFixed(1)}" y2="${ly.padTop + ly.plotH}" stroke="#93c5fd" stroke-width="1.3"/>`;
+    out += `<line x1="${popX.toFixed(1)}" y1="${ly.padTop}" x2="${popX.toFixed(1)}" y2="${ly.padTop + ly.plotH}" stroke="#2563eb" stroke-opacity="0.51" stroke-width="1"/>`;
   }
   if (state.reseatPress > 0) {
     const resX = ly.X(clamp(resTime, 0, ly.xMax));
-    out += `<line x1="${resX.toFixed(1)}" y1="${ly.padTop}" x2="${resX.toFixed(1)}" y2="${ly.padTop + ly.plotH}" stroke="#d8b4fe" stroke-width="1.3"/>`;
+    out += `<line x1="${resX.toFixed(1)}" y1="${ly.padTop}" x2="${resX.toFixed(1)}" y2="${ly.padTop + ly.plotH}" stroke="#9333ea" stroke-opacity="0.51" stroke-width="1"/>`;
   }
   return out;
 }
@@ -1105,49 +1207,55 @@ function buildMarkerLabelsSvg(ly) {
   const popTime = Math.max(0, k.pop.t + shift);
   const resTime = Math.max(0, k.reseat.t + shift);
   const dec = (state.unit === 'MPa' && state.designSet < 2) ? 3 : 2;
+  const fontFam = "Pretendard, 'Malgun Gothic', sans-serif";
   let out = '';
 
+  let popX = 0, popY = 0;
   if (state.popPress > 0) {
-    const popX = ly.X(clamp(popTime, 0, ly.xMax));
-    const popY = ly.Y(clamp(state.popPress, 0, ly.yMax));
-    out += `<circle cx="${popX.toFixed(1)}" cy="${popY.toFixed(1)}" r="3.2" fill="#fff" stroke="#60a5fa" stroke-width="1.6"/>`;
+    popX = ly.X(clamp(popTime, 0, ly.xMax));
+    popY = ly.Y(clamp(state.popPress, 0, ly.yMax));
+    out += `<circle cx="${popX.toFixed(1)}" cy="${popY.toFixed(1)}" r="3.4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>`;
 
-    const popLabel = `(${popTime.toFixed(2)}, ${fmtP(state.popPress, dec)})`;
-    const flipRight = (popX - ly.padLeft) < 88;
-    const lx = flipRight ? (popX + 6) : (popX - 6);
+    const popLabel = `(${popTime.toFixed(2)}, ${fmtFixed(state.popPress, dec)})`;
+    const flipRight = (popX - ly.padLeft) < 92;
+    const lx = flipRight ? (popX + 7) : (popX - 7);
     const anchor = flipRight ? 'start' : 'end';
-    const lyPos = clamp(popY - 9, ly.padTop + 14, ly.padTop + ly.plotH - 8);
-    out += `<text x="${lx.toFixed(1)}" y="${lyPos.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="800" fill="#2563eb" stroke="#fff" stroke-width="3" paint-order="stroke">${popLabel}</text>`;
+    const lyPos = clamp(popY - 8, ly.padTop + 14, ly.padTop + ly.plotH - 8);
+    out += `<text x="${lx.toFixed(1)}" y="${lyPos.toFixed(1)}" text-anchor="${anchor}" font-family="${fontFam}" font-size="11.5" font-weight="700" fill="#2563eb" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">${popLabel}</text>`;
   }
 
   if (state.reseatPress > 0) {
     const resX = ly.X(clamp(resTime, 0, ly.xMax));
     const resY = ly.Y(clamp(state.reseatPress, 0, ly.yMax));
-    out += `<circle cx="${resX.toFixed(1)}" cy="${resY.toFixed(1)}" r="3.2" fill="#fff" stroke="#c084fc" stroke-width="1.6"/>`;
+    out += `<circle cx="${resX.toFixed(1)}" cy="${resY.toFixed(1)}" r="3.4" fill="#ffffff" stroke="#9333ea" stroke-width="1.8"/>`;
 
-    const resLabel = `(${resTime.toFixed(2)}, ${fmtP(state.reseatPress, dec)})`;
-    const flipLeft = (ly.padLeft + ly.plotW - resX) < 88;
-    const lx = flipLeft ? (resX - 6) : (resX + 6);
+    const resLabel = `(${resTime.toFixed(2)}, ${fmtFixed(state.reseatPress, dec)})`;
+    const flipLeft = (ly.padLeft + ly.plotW - resX) < 92;
+    const lx = flipLeft ? (resX - 7) : (resX + 7);
     const anchor = flipLeft ? 'end' : 'start';
-    const lyPos = clamp(resY - 4, ly.padTop + 14, ly.padTop + ly.plotH - 8);
-    out += `<text x="${lx.toFixed(1)}" y="${lyPos.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="800" fill="#9333ea" stroke="#fff" stroke-width="3" paint-order="stroke">${resLabel}</text>`;
+    // 파핑 라벨과 가깝게 겹칠 경우 리셋 라벨을 자연스럽게 우측 아래로 배치 (실제 PDF 스타일)
+    let rawLy = resY + 14;
+    if (state.popPress > 0 && Math.abs(resX - popX) < 30 && Math.abs(resY - popY) < 18) {
+      rawLy = resY + 15;
+    }
+    const lyPos = clamp(rawLy, ly.padTop + 14, ly.padTop + ly.plotH - 6);
+    out += `<text x="${lx.toFixed(1)}" y="${lyPos.toFixed(1)}" text-anchor="${anchor}" font-family="${fontFam}" font-size="11.5" font-weight="700" fill="#9333ea" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">${resLabel}</text>`;
   }
   return out;
 }
 
 function buildChartSvg() {
-  const svgW = 730, svgH = 445;
-  const padTop = 20, padBottom = 46, padLeft = 64, padRight = 22;
-  const plotW = svgW - padLeft - padRight;
-  const plotH = svgH - padTop - padBottom;
+  const svgW = 686, svgH = 445;
+  const padTop = 16, padBottom = 42, padLeft = 56, padRight = 20;
+  const plotW = svgW - padLeft - padRight;  // 610
+  const plotH = svgH - padTop - padBottom;  // 387
+  const fontFam = "Pretendard, 'Malgun Gothic', sans-serif";
 
-  const yMax = Math.max(0.5, Number(state.yMax) || 20);
-  const yStep = calcNiceStep(yMax, 10);
-  const yHalf = yStep / 2;
+  const yMax = Math.max(0.5, Number(state.yMax) || 14);
+  const yStep = calcNiceStep(yMax, 7);
 
-  const xMax = Math.max(10, Number(state.timeMax) || 60);
-  const xStep = calcNiceStep(xMax, 12);
-  const xHalf = xStep / 2;
+  const xMax = Math.max(5, Number(state.timeMax) || 30);
+  const xStep = calcNiceStep(xMax, 7);
 
   const X = t => padLeft + (t / xMax) * plotW;
   const Y = y => padTop + plotH - (Math.max(0, y) / yMax) * plotH;
@@ -1156,60 +1264,55 @@ function buildChartSvg() {
 
   let out = '';
   const clipId = 'clip_main_plot';
-  const defs = `<clipPath id="${clipId}"><rect x="${padLeft - 2}" y="${padTop - 2}" width="${plotW + 4}" height="${plotH + 4}"/></clipPath>`;
+  const defs = `<clipPath id="${clipId}"><rect x="${padLeft - 1}" y="${padTop - 1}" width="${plotW + 2}" height="${plotH + 2}"/></clipPath>`;
 
-  // 외곽 박스 테두리
-  out += `<rect x="4" y="4" width="${svgW - 8}" height="${svgH - 8}" fill="#fff" stroke="#222" stroke-width="1"/>`;
+  // 외곽 박스 테두리 (실제 PDF: 686×445, #222222, 0.8px)
+  out += `<rect x="0.5" y="0.5" width="${svgW - 1}" height="${svgH - 1}" fill="#ffffff" stroke="#222222" stroke-width="0.8"/>`;
 
   // 플롯 영역 배경
-  out += `<rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}" fill="#fff"/>`;
+  out += `<rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}" fill="#ffffff"/>`;
 
-  // 가로 격자
+  // 가로 주 격자선 (#cccccc, 0.7px - 깔끔한 단일 격자)
   const yDec = yStep < 1 ? 1 : 0;
-  const yMaxSteps = Math.floor((yMax + 1e-6) / yHalf);
-  for (let m = 0; m <= yMaxSteps; m++) {
-    const y = m * yHalf;
+  const ySteps = Math.floor((yMax + 1e-6) / yStep);
+  for (let m = 0; m <= ySteps; m++) {
+    const y = m * yStep;
     const yy = Y(y);
-    const isMajor = (m % 2 === 0);
-    out += `<line x1="${padLeft}" y1="${yy}" x2="${padLeft + plotW}" y2="${yy}" stroke="${isMajor ? '#64748b' : '#d1d5db'}" stroke-width="${isMajor ? 0.95 : 0.55}"/>`;
-    if (isMajor) {
-      out += `<text x="${padLeft - 7}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#111">${Number(y.toFixed(yDec))}</text>`;
-    }
+    out += `<line x1="${padLeft}" y1="${yy.toFixed(1)}" x2="${padLeft + plotW}" y2="${yy.toFixed(1)}" stroke="#cccccc" stroke-width="0.7"/>`;
+    out += `<text x="${padLeft - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="${fontFam}" font-size="10.5" font-weight="400" fill="#111111">${Number(y.toFixed(yDec))}</text>`;
   }
 
-  // 세로 격자
+  // 세로 주 격자선 (#cccccc, 0.7px)
   const xDec = xStep < 1 ? 1 : 0;
-  const xMaxSteps = Math.floor((xMax + 1e-6) / xHalf);
-  for (let m = 0; m <= xMaxSteps; m++) {
-    const t = m * xHalf;
+  const xSteps = Math.floor((xMax + 1e-6) / xStep);
+  for (let m = 0; m <= xSteps; m++) {
+    const t = m * xStep;
     const xx = X(t);
-    const isMajor = (m % 2 === 0);
-    out += `<line x1="${xx}" y1="${padTop}" x2="${xx}" y2="${padTop + plotH}" stroke="${isMajor ? '#64748b' : '#d1d5db'}" stroke-width="${isMajor ? 0.95 : 0.55}"/>`;
-    if (isMajor) {
-      out += `<text x="${xx}" y="${padTop + plotH + 16}" text-anchor="middle" font-size="11" fill="#111">${Number(t.toFixed(xDec))}</text>`;
-    }
+    out += `<line x1="${xx.toFixed(1)}" y1="${padTop}" x2="${xx.toFixed(1)}" y2="${padTop + plotH}" stroke="#cccccc" stroke-width="0.7"/>`;
+    out += `<text x="${xx.toFixed(1)}" y="${padTop + plotH + 15}" text-anchor="middle" font-family="${fontFam}" font-size="10.5" font-weight="400" fill="#111111">${Number(t.toFixed(xDec))}</text>`;
   }
 
   // 벤치 테스트 모드에서는 설정압력 점선 가이드를 화면 전용(.no-print)으로 은은하게 표시
   if (editMode === 'bench' && state.designSet > 0 && state.designSet <= yMax) {
     const setY = Y(state.designSet);
-    out += `<line class="no-print" x1="${padLeft}" y1="${setY.toFixed(1)}" x2="${padLeft + plotW}" y2="${setY.toFixed(1)}" stroke="#3b82f6" stroke-width="1" stroke-dasharray="5 4" opacity="0.55"/>`;
+    out += `<line class="no-print" x1="${padLeft}" y1="${setY.toFixed(1)}" x2="${padLeft + plotW}" y2="${setY.toFixed(1)}" stroke="#3b82f6" stroke-width="1" stroke-dasharray="5 4" opacity="0.5"/>`;
   }
 
-  // 플롯 영역 외곽선
-  out += `<rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}" fill="none" stroke="#334155" stroke-width="1.1"/>`;
+  // 좌측 Y축 · 하단 X축 L자 실선 (실제 PDF: #111111, 1.0px)
+  out += `<line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#111111" stroke-width="1"/>`;
+  out += `<line x1="${padLeft}" y1="${padTop + plotH}" x2="${padLeft + plotW}" y2="${padTop + plotH}" stroke="#111111" stroke-width="1"/>`;
 
-  // 축 제목
-  out += `<text x="${padLeft + plotW / 2}" y="${svgH - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#111">Time (sec)</text>`;
-  out += `<text x="20" y="${padTop + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#111" transform="rotate(-90 20 ${padTop + plotH / 2})">PRESSURE (${esc(state.unit)})</text>`;
+  // 축 제목 (실제 PDF: 11px Regular #111111)
+  out += `<text x="${padLeft + plotW / 2}" y="${svgH - 11}" text-anchor="middle" font-family="${fontFam}" font-size="11" font-weight="400" fill="#111111">Time (sec)</text>`;
+  out += `<text x="16" y="${padTop + plotH / 2}" text-anchor="middle" font-family="${fontFam}" font-size="11" font-weight="400" fill="#111111" transform="rotate(-90 16 ${padTop + plotH / 2})">PRESSURE (${esc(state.unit)})</text>`;
 
   // 파핑/리셋 세로 기준선 레이어
-  out += `<g id="svgMarkerLines">${buildMarkerLinesSvg(chartLayout)}</g>`;
+  out += `<g id="svgMarkerLines" clip-path="url(#${clipId})">${buildMarkerLinesSvg(chartLayout)}</g>`;
 
-  // 빨간 측정 곡선
+  // 빨간 측정 곡선 (실제 PDF: #e11d1d, 1.7px, round cap/join)
   const geom = computeCurveGeometry();
   const pts = geom.t.map((t, i) => `${X(t).toFixed(1)},${Y(geom.y[i]).toFixed(1)}`).join(' ');
-  out += `<g clip-path="url(#${clipId})"><polyline id="svgRedCurve" fill="none" stroke="#e11d1d" stroke-width="1.8" points="${pts}"/></g>`;
+  out += `<g clip-path="url(#${clipId})"><polyline id="svgRedCurve" fill="none" stroke="#e11d1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></g>`;
 
   // 파핑/리셋 점 및 라벨 레이어
   out += `<g id="svgMarkerLabels">${buildMarkerLabelsSvg(chartLayout)}</g>`;
@@ -1225,12 +1328,12 @@ function buildChartSvg() {
     out += `<g id="svgBenchStartGuide" class="no-print" visibility="${startVis}">`;
     out += `<line x1="${sx}" y1="${padTop}" x2="${sx}" y2="${padTop + plotH}" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3"/>`;
     out += `<circle cx="${sx}" cy="${sy}" r="4.8" fill="#0f766e" stroke="#fff" stroke-width="2"/>`;
-    out += `<text x="${stx}" y="${padTop + 15}" text-anchor="${stAnchor}" font-size="11.5" font-weight="800" fill="#0f766e" stroke="#fff" stroke-width="3" paint-order="stroke">시작 ${bench.startT.toFixed(1)}s (Space)</text>`;
+    out += `<text x="${stx}" y="${padTop + 15}" text-anchor="${stAnchor}" font-family="${fontFam}" font-size="11.5" font-weight="700" fill="#0f766e" stroke="#fff" stroke-width="3" paint-order="stroke">시작 ${bench.startT.toFixed(1)}s (Space)</text>`;
     out += `</g>`;
 
     out += `<g id="svgBenchHover" class="no-print" visibility="hidden">`;
     out += `<line id="svgBenchHoverLine" x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>`;
-    out += `<text id="svgBenchHoverTxt" x="${padLeft + 6}" y="${padTop + plotH - 8}" text-anchor="start" font-size="11" font-weight="700" fill="#334155" stroke="#fff" stroke-width="3" paint-order="stroke"></text>`;
+    out += `<text id="svgBenchHoverTxt" x="${padLeft + 6}" y="${padTop + plotH - 8}" text-anchor="start" font-family="${fontFam}" font-size="11" font-weight="700" fill="#334155" stroke="#fff" stroke-width="3" paint-order="stroke"></text>`;
     out += `</g>`;
   }
 
@@ -1288,9 +1391,9 @@ function buildChartSvg() {
   } else if (editMode === 'pick' && hoverPos) {
     const hx = clamp(X(hoverPos.t), padLeft, padLeft + plotW);
     const hy = clamp(Y(hoverPos.y), padTop, padTop + plotH);
-    const col = pickStep === 'pop' ? '#60a5fa' : '#c084fc';
-    out += `<line class="no-print" x1="${hx}" y1="${padTop}" x2="${hx}" y2="${padTop + plotH}" stroke="${col}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-    out += `<line class="no-print" x1="${padLeft}" y1="${hy}" x2="${padLeft + plotW}" y2="${hy}" stroke="${col}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    const col = pickStep === 'pop' ? '#2563eb' : '#9333ea';
+    out += `<line class="no-print" x1="${hx}" y1="${padTop}" x2="${hx}" y2="${padTop + plotH}" stroke="${col}" stroke-width="1.1" stroke-dasharray="4 3"/>`;
+    out += `<line class="no-print" x1="${padLeft}" y1="${hy}" x2="${padLeft + plotW}" y2="${hy}" stroke="${col}" stroke-width="1.1" stroke-dasharray="4 3"/>`;
   }
 
   return `<svg id="reportSvg" viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${out}</svg>`;
@@ -1401,14 +1504,19 @@ function syncEditorUI() {
   $('benchTol').textContent = `${fmtFixed(m.popStd.lo, dP)} ~ ${fmtFixed(m.popStd.hi, dP)}`;
 }
 
+function judgeTagHtml(hasVal, isPass, idAttr) {
+  if (!hasVal) return `<span class="judge-tag" id="${idAttr}"></span>`;
+  return `<span class="judge-tag ${isPass ? 'pass' : 'fail'}" id="${idAttr}">${isPass ? 'PASS' : 'FAIL'}</span>`;
+}
+
 function renderSheet() {
   const m = calcMetrics();
   const u = state.unit;
   const dP = m.popStd.dec;
   const tolPopText = state.tolPopOverride || formatPopTolText(m);
   const tolResText = state.tolResOverride || formatReseatTolText(m);
-  const popText = state.popPress > 0 ? `${fmtP(state.popPress, dP)} ${u}` : '-';
-  const reseatText = state.reseatPress > 0 ? `${fmtP(state.reseatPress, dP)} ${u}  /  ${fmtFixed(m.bdPct, 1)} %` : '-';
+  const popText = state.popPress > 0 ? `${fmtFixed(state.popPress, dP)} ${u}` : '-';
+  const reseatText = state.reseatPress > 0 ? `${fmtFixed(state.reseatPress, dP)} ${u} / ${fmtFixed(m.bdPct, 1)} %` : '-';
   const testedDateText = state.date ? `${state.testedBy} / ${state.date}` : state.testedBy;
 
   $('sheet').innerHTML = `
@@ -1461,7 +1569,10 @@ function renderSheet() {
         </tr>
         <tr>
           <th class="nowrap">POPPING Pr'</th>
-          <td colspan="4" class="hl-yellow nowrap" contenteditable="true" data-field="popPress">${esc(popText)}</td>
+          <td colspan="4" class="hl-yellow nowrap status-cell">
+            <span class="cell-val" contenteditable="true" data-field="popPress">${esc(popText)}</span>
+            ${judgeTagHtml(state.popPress > 0, m.popPass, 'popJudgeTag')}
+          </td>
         </tr>
         <tr>
           <th class="nowrap">TOLERANCE OF POP Pr'</th>
@@ -1469,7 +1580,10 @@ function renderSheet() {
         </tr>
         <tr>
           <th class="nowrap">RESEAT Pr' / 차압</th>
-          <td colspan="4" class="hl-yellow nowrap" contenteditable="true" data-field="reseatText">${esc(reseatText)}</td>
+          <td colspan="4" class="hl-yellow nowrap status-cell">
+            <span class="cell-val" contenteditable="true" data-field="reseatText">${esc(reseatText)}</span>
+            ${judgeTagHtml(state.reseatPress > 0, m.resPass, 'resJudgeTag')}
+          </td>
         </tr>
         <tr>
           <th class="nowrap">TOLERANCE OF RESEAT Pr'</th>
@@ -1509,15 +1623,15 @@ function bindTableEdits() {
     state.companyFooter = e.target.textContent.trim();
   });
 
-  $('sheet').querySelectorAll('td[data-field]').forEach(td => {
-    const field = td.dataset.field;
+  $('sheet').querySelectorAll('[data-field]').forEach(el => {
+    const field = el.dataset.field;
     if (field !== 'remark') {
-      td.addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); td.blur(); }
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
       });
     }
-    td.addEventListener('blur', () => {
-      const text = field === 'remark' ? td.innerText.replace(/\r/g, '') : td.textContent.trim();
+    el.addEventListener('blur', () => {
+      const text = field === 'remark' ? el.innerText.replace(/\r/g, '') : el.textContent.trim();
       const num = parseNum(text);
 
       if (field === 'designSet' && Number.isFinite(num) && num > 0) {
@@ -1644,10 +1758,32 @@ function refreshLiveCells() {
   const m = calcMetrics();
   const u = state.unit;
   const dP = m.popStd.dec;
-  const popTd = $('sheet').querySelector('td[data-field="popPress"]');
-  const resTd = $('sheet').querySelector('td[data-field="reseatText"]');
-  if (popTd) popTd.textContent = state.popPress > 0 ? `${fmtP(state.popPress, dP)} ${u}` : '-';
-  if (resTd) resTd.textContent = state.reseatPress > 0 ? `${fmtP(state.reseatPress, dP)} ${u}  /  ${fmtFixed(m.bdPct, 1)} %` : '-';
+  const popEl = $('sheet').querySelector('[data-field="popPress"]');
+  const resEl = $('sheet').querySelector('[data-field="reseatText"]');
+  if (popEl) popEl.textContent = state.popPress > 0 ? `${fmtFixed(state.popPress, dP)} ${u}` : '-';
+  if (resEl) resEl.textContent = state.reseatPress > 0 ? `${fmtFixed(state.reseatPress, dP)} ${u} / ${fmtFixed(m.bdPct, 1)} %` : '-';
+
+  const popTag = $('popJudgeTag');
+  if (popTag) {
+    if (state.popPress > 0) {
+      popTag.className = `judge-tag ${m.popPass ? 'pass' : 'fail'}`;
+      popTag.textContent = m.popPass ? 'PASS' : 'FAIL';
+    } else {
+      popTag.className = 'judge-tag';
+      popTag.textContent = '';
+    }
+  }
+
+  const resTag = $('resJudgeTag');
+  if (resTag) {
+    if (state.reseatPress > 0) {
+      resTag.className = `judge-tag ${m.resPass ? 'pass' : 'fail'}`;
+      resTag.textContent = m.resPass ? 'PASS' : 'FAIL';
+    } else {
+      resTag.className = 'judge-tag';
+      resTag.textContent = '';
+    }
+  }
 }
 
 function bindChartInteractions() {
@@ -1789,7 +1925,7 @@ function bindChartInteractions() {
 }
 
 /* =========================================================
-   벤치 테스트 시뮬레이터 엔진 (bench_test_simulator 연동)
+   벤치 테스트 시뮬레이터 엔진
    ========================================================= */
 function initBenchAudio() {
   if (!bench.soundOn) return;
@@ -1815,9 +1951,9 @@ function initBenchAudio() {
 
 function setBenchStartTime(sec) {
   if (!state) return;
-  const startSec = clamp(Number(sec) || 0, 0, Math.max(10, Number(state.timeMax) || 60));
+  const startSec = clamp(Number(sec) || 0, 0, Math.max(5, Number(state.timeMax) || 30));
   const set = Math.max(0.05, Number(state.designSet) || 10);
-  bench.popP = set * (0.99 + Math.random() * 0.02); // 설정압력 ±1%
+  bench.popP = set * (0.99 + Math.random() * 0.02);
   bench.startT = startSec;
   bench.P = 0;
   bench.t = startSec;
@@ -1850,7 +1986,7 @@ function setBenchStartTime(sec) {
 function benchNewValve(clearGraph = true) {
   if (!state) return;
   const set = Math.max(0.05, Number(state.designSet) || 10);
-  bench.popP = set * (0.99 + Math.random() * 0.02); // 설정압력 ±1%
+  bench.popP = set * (0.99 + Math.random() * 0.02);
   bench.startT = 0;
   bench.P = 0;
   bench.t = 0;
@@ -1952,7 +2088,6 @@ function benchStep(dt) {
     };
     bench.wasRunning = true;
 
-    // 시간이 X축 범위를 넘으면 자동 확장
     if (bench.t > state.timeMax - 0.5) {
       state.timeMax = Math.ceil((bench.t + 10) / 10) * 10;
       const edTm = $('edTimeMax');
@@ -1996,7 +2131,7 @@ function drawBenchGauge() {
   c.fillStyle = '#ffffff'; c.fill();
   c.lineWidth = 6; c.strokeStyle = '#64748b'; c.stroke();
 
-  c.font = 'bold 13px sans-serif';
+  c.font = 'bold 13px Pretendard, sans-serif';
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#0f172a';
   for (let i = 0; i <= 50; i++) {
     const v = m * i / 50;
@@ -2006,13 +2141,11 @@ function drawBenchGauge() {
       c.fillText(+v.toFixed(2), ...at(v, 73));
     }
   }
-  c.font = 'bold 13px sans-serif';
+  c.font = 'bold 13px Pretendard, sans-serif';
   c.fillStyle = '#475569';
   c.fillText(`N₂ ${state.unit}`, cx, 174);
 
-  // 설정압력 파란 마커
   line(at(set, 106), at(set, 116), 5, '#2563eb');
-  // 현재 압력 빨간 바늘
   line([cx, cy], at(bench.P, 96), 4, '#dc2626');
   c.beginPath(); c.arc(cx, cy, 8, 0, Math.PI * 2);
   c.fillStyle = '#0f172a'; c.fill();
@@ -2033,7 +2166,6 @@ function updateBenchSvgFast() {
       const [tt, yy] = bench.hist[i];
       pts += (i ? ' ' : '') + `${ly.X(tt + shift).toFixed(1)},${ly.Y(yy).toFixed(1)}`;
     }
-    // 최신 실시간 위치 끝점 추가
     if (bench.held || bench.P > 0) {
       pts += ` ${ly.X(bench.t + shift).toFixed(1)},${ly.Y(bench.P).toFixed(1)}`;
     }
@@ -2107,11 +2239,9 @@ function benchFrame(now) {
 }
 requestAnimationFrame(benchFrame);
 
-// 벤치 테스트 시작/해제 공통 함수
 function startBenchPress() {
   if (!state || editMode !== 'bench') return;
   initBenchAudio();
-  // 벤치 모드 첫 가압 시작 시 지정된 시작 시간(startT)부터 실시간 기록 시작
   if (!bench.hasStarted) {
     state.timeShift = 0;
     state.customPoints = null;
@@ -2138,14 +2268,13 @@ function startBenchPress() {
     syncEditorUI();
   }
   bench.held = true;
-  bench.thr = 0.3; // 초기 30% 부하
+  bench.thr = 0.3;
 }
 
 function stopBenchPress() {
   bench.held = false;
 }
 
-// 키보드 스페이스바 & 마우스 휠 이벤트
 window.addEventListener('keydown', e => {
   if (e.code !== 'Space') return;
   if (!state || editMode !== 'bench') return;
@@ -2177,7 +2306,6 @@ window.addEventListener('wheel', e => {
   bench.thr = clamp(bench.thr + (e.deltaY < 0 ? 0.05 : -0.05), 0, 1);
 }, { passive: false });
 
-// 벤치 패널 컨트롤 버튼 이벤트
 const holdBtn = $('benchHoldBtn');
 holdBtn.addEventListener('pointerdown', e => {
   e.preventDefault();
@@ -2219,14 +2347,12 @@ $('benchSetInput').addEventListener('change', e => {
   }
 });
 
-// 에디터 접기/펼치기
 $('toggleEditorBtn').addEventListener('click', () => {
   const ep = $('editorPanel');
   const collapsed = ep.classList.toggle('collapsed');
   $('toggleEditorBtn').textContent = collapsed ? '▼ 펼치기' : '▲ 접기';
 });
 
-// 에디터 입력 이벤트
 $('edUnit').addEventListener('change', e => {
   state.unit = e.target.value;
   state.tolPopOverride = null;
@@ -2250,12 +2376,12 @@ $('edDesignSet').addEventListener('input', e => {
 });
 $('edTestedBy').addEventListener('input', e => {
   state.testedBy = e.target.value;
-  const td = $('sheet').querySelector('td[data-field="testedDate"]');
+  const td = $('sheet').querySelector('[data-field="testedDate"]');
   if (td) td.textContent = state.date ? `${state.testedBy} / ${state.date}` : state.testedBy;
 });
 $('edDate').addEventListener('input', e => {
   state.date = e.target.value;
-  const td = $('sheet').querySelector('td[data-field="testedDate"]');
+  const td = $('sheet').querySelector('[data-field="testedDate"]');
   if (td) td.textContent = state.date ? `${state.testedBy} / ${state.date}` : state.testedBy;
 });
 $('edPopPress').addEventListener('input', e => {
@@ -2289,7 +2415,6 @@ $('edSensor').addEventListener('input', e => {
   if (Number.isFinite(v) && v > 0) { state.sensor = v; renderSheet(); }
 });
 
-// 프리셋 칩 버튼
 document.querySelectorAll('.chip[data-unit]').forEach(btn => {
   btn.addEventListener('click', () => {
     if (!state) return;
@@ -2317,7 +2442,6 @@ document.querySelectorAll('.chip[data-tmax]').forEach(btn => {
   });
 });
 
-// 모드 전환 버튼
 document.querySelectorAll('.mode-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const nextMode = btn.dataset.mode;
@@ -2343,7 +2467,6 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
   });
 });
 
-// 그리기 보조 버튼
 $('undoPtBtn').addEventListener('click', () => {
   if (!state || !state.customPoints || !state.customPoints.length) return;
   state.customPoints.pop();
@@ -2363,7 +2486,6 @@ $('clearDrawBtn').addEventListener('click', () => {
   refreshChartOnly();
 });
 
-// 표준 곡선 다듬기 & 원본 복원
 $('shape222Btn').addEventListener('click', () => {
   if (!state) return;
   bench.held = false;
@@ -2392,7 +2514,6 @@ $('resetDataBtn').addEventListener('click', () => {
   }
 });
 
-// 벤치 테스트 시작 함수
 function launchBenchMode() {
   rawCfg = null;
   currentFileName = 'BSR_PSV_Bench_Report.cfg';
@@ -2405,7 +2526,6 @@ function launchBenchMode() {
   benchNewValve(true);
 }
 
-// 빈 성적서 시작 함수
 function launchBlankMode() {
   rawCfg = null;
   currentFileName = 'BSR_PSV_Report.cfg';
